@@ -154,6 +154,8 @@ a {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
 }
 
 .brand-logo {
@@ -180,12 +182,14 @@ a {
 }
 
 .brand-sub {
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 600;
   color: var(--gold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-actions {
@@ -270,6 +274,35 @@ a {
 
 .icon-btn:active {
   transform: scale(0.95);
+}
+
+@media (max-width: 460px) {
+  .app-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 0.86rem;
+  }
+  .brand-sub {
+    font-size: 0.61rem;
+  }
+  .status-pill {
+    padding: 4px 8px;
+    font-size: 0.6rem;
+    gap: 5px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 /* Main Content */

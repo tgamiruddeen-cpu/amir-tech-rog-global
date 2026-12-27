@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amirtech-ac-v3';
+const CACHE_NAME = 'amirtech-ac-v4';
 
 const PRECACHE_URLS = [
   './',
