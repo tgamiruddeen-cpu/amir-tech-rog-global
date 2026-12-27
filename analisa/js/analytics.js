@@ -1,4 +1,4 @@
-import { ANALYTICS_CONFIG } from './data.js';
+import { ANALYTICS_CONFIG } from './data.js?v=7';
 
 const SESSION_KEY = 'amirtech_analisa_visit_counted';
 const CACHE_KEY = 'amirtech_analisa_stats_cache_v1';

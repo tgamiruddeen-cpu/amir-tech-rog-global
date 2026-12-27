@@ -7,18 +7,18 @@ import {
   VEHICLE_BRANDS,
   VEHICLE_TYPES,
   REFERENCE_PRICING,
-} from './data.js';
+} from './data.js?v=7';
 import {
   analyzeAircond,
   getWorkshopStatus,
   normalizeMalaysianPhone,
-} from './engine.js';
+} from './engine.js?v=7';
 import {
   getCachedAnalisaStats,
   initAnalisaCounter,
   trackAnalisaCompleted,
   saveAnalisaLead,
-} from './analytics.js';
+} from './analytics.js?v=7';
 
 const STORAGE_HISTORY = 'amirtech_ac_history_v1';
 const STORAGE_THEME = 'amirtech_ac_theme_v1';

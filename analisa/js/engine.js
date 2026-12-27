@@ -6,7 +6,7 @@ import {
   EXTRA_SIGNS,
   FAULT_CATALOG,
   HYBRID_EV_ADVISORY,
-} from './data.js';
+} from './data.js?v=7';
 
 const PRIMARY_WEIGHTS = {
   kurang_sejuk: {
