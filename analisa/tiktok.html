@@ -322,26 +322,27 @@
     <header class="page-head">
       <div class="eyebrow">✦ KANDUNGAN TIKTOK SIAP POST · 9:16 FULL HD ✦</div>
       <h1>Poster &amp; Video <em>Cara Guna</em> TikTok</h1>
-      <p>Gunakan pratonton video animasi 24 saat, muat turun poster 9:16 (dengan kod QR sebenar ke <strong>amirtechrog.my/analisa</strong>), serta salin kapsyen, hashtag &amp; skrip voiceover terus ke TikTok.</p>
+      <p>Gunakan pratonton video animasi <strong>62 saat lengkap dengan suara mengajar Bahasa Melayu</strong>, muat turun poster 9:16 (dengan kod QR sebenar ke <strong>amirtechrog.my/analisa</strong>), serta salin kapsyen, hashtag &amp; skrip voiceover terus ke TikTok.</p>
     </header>
 
     <section class="studio-grid">
       <!-- Video Cara Guna (9:16 Animated Player & Recorder) -->
       <article class="card">
         <div class="card-head">
-          <h2>Video Cara Guna (24 Saat)</h2>
-          <span class="badge-916">9:16 · 1080×1920</span>
+          <h2>Video Cara Guna + Suara (62 Saat)</h2>
+          <span class="badge-916">9:16 · VOICEOVER BM</span>
         </div>
         <div class="preview-frame">
-          <canvas id="videoCanvas" width="540" height="960" aria-label="Pratonton video animasi cara guna aplikasi"></canvas>
+          <canvas id="videoCanvas" width="540" height="960" aria-label="Pratonton video animasi cara guna aplikasi dengan suara mengajar"></canvas>
         </div>
         <div class="progress-bar"><div id="videoProgress" class="progress-fill"></div></div>
         <div class="controls">
           <button id="playBtn" type="button" class="tb-btn primary">⏸ Jeda</button>
           <button id="replayBtn" type="button" class="tb-btn">↺ Ulang</button>
-          <button id="muteBtn" type="button" class="tb-btn">🔇 Muzik: OFF</button>
+          <button id="muteBtn" type="button" class="tb-btn">🔇 Suara Mengajar: OFF</button>
           <button id="recordBtn" type="button" class="tb-btn emerald">⬇ Rakam &amp; Muat Turun Video</button>
         </div>
+        <audio id="voAudio" src="./assets/voiceover-tiktok.mp3" preload="metadata"></audio>
       </article>
 
       <!-- Poster TikTok 9:16 -->
@@ -382,19 +383,19 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
 #aircondkereta #servisaircondkereta #amirtechrog #kotabharu #kelantan #tipskereta #bengkelkereta #flushingaircond #keretamalaysia #fypmalaysia</div>
       </article>
 
-      <!-- Skrip Voiceover 24 Saat -->
+      <!-- Skrip Voiceover 62 Saat -->
       <article class="card">
         <div class="card-head">
-          <h2>Skrip Voiceover (24 Saat)</h2>
+          <h2>Skrip Suara Mengajar (62 Saat)</h2>
           <button id="copyScriptBtn" type="button" class="tb-btn primary" style="min-height:34px;font-size:0.78rem;">Salin Skrip</button>
         </div>
         <div id="scriptList">
-          <div class="script-row"><span class="script-time">0–4s</span><span>"Aircond kereta kurang sejuk? Jangan terus tambah gas dulu!"</span></div>
-          <div class="script-row"><span class="script-time">4–8s</span><span>"Buka aplikasi Analisa Pantas AMIR TECH — percuma 45 saat. Langkah satu, pilih masalah utama kereta anda."</span></div>
-          <div class="script-row"><span class="script-time">8–12s</span><span>"Langkah dua dan tiga, pilih bila paling kerap panas dan tanda tambahan seperti bunyi atau bau."</span></div>
-          <div class="script-row"><span class="script-time">12–16s</span><span>"Langkah empat, isi model kereta, tahun dan nombor WhatsApp anda."</span></div>
-          <div class="script-row"><span class="script-time">16–20s</span><span>"Terus keluar anggaran punca, tahap kecemasan, rujukan kos dan laporan lengkap ke WhatsApp bengkel!"</span></div>
-          <div class="script-row"><span class="script-time">20–24s</span><span>"Klik link di bio atau imbas kod QR di amirtechrog.my/analisa sekarang!"</span></div>
+          <div class="script-row"><span class="script-time">0–11s</span><span>"Aircond kereta kurang sejuk? Jangan terus tambah gas dulu! Semak punca kerosakan dalam empat puluh lima saat secara percuma di aplikasi Analisa Pantas AMIR TECH!"</span></div>
+          <div class="script-row"><span class="script-time">11–21s</span><span>"Langkah satu, pilih masalah utama aircond kereta anda. Contohnya, sejuk bila memandu tetapi panas bila berhenti atau jem."</span></div>
+          <div class="script-row"><span class="script-time">21–30s</span><span>"Langkah dua dan tiga, pilih bila masalah paling kerap berlaku, rekod servis terakhir, dan tanda tambahan seperti bunyi atau bau."</span></div>
+          <div class="script-row"><span class="script-time">30–39s</span><span>"Langkah empat, masukkan model kereta, tahun, dan nombor WhatsApp anda, kemudian tekan butang hijau untuk lihat keputusan."</span></div>
+          <div class="script-row"><span class="script-time">39–50s</span><span>"Serta-merta keluar kemungkinan punca utama, tahap kecemasan, dan anggaran kos rujukan! Laporan lengkap juga terus sedia dihantar ke WhatsApp bengkel."</span></div>
+          <div class="script-row"><span class="script-time">50–62s</span><span>"Mudah kan? Klik link di bio atau imbas kod QR ini untuk buka amirtechrog.my/analisa sekarang! AMIR TECH ROG GLOBAL, Kota Bharu."</span></div>
         </div>
       </article>
     </section>
@@ -407,9 +408,23 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
 
     const TARGET_URL = 'https://amirtechrog.my/analisa/';
     const LOGO_URL = './assets/amir-tech-logo.jpg';
-    const TOTAL_MS = 24000;
-    const SCENE_MS = 4000;
+    const TOTAL_MS = 62298;
+    const SCENE_STARTS_MS = [0, 11652, 21384, 30540, 39288, 49692];
     const qrData = encodeQrMatrix(TARGET_URL);
+
+    function getSceneTiming(tMs) {
+      let idx = 0;
+      for (let i = SCENE_STARTS_MS.length - 1; i >= 0; i--) {
+        if (tMs >= SCENE_STARTS_MS[i]) {
+          idx = i;
+          break;
+        }
+      }
+      const start = SCENE_STARTS_MS[idx];
+      const end = idx < SCENE_STARTS_MS.length - 1 ? SCENE_STARTS_MS[idx + 1] : TOTAL_MS;
+      const local = Math.max(0, Math.min(1, (tMs - start) / Math.max(1, end - start)));
+      return { idx, local };
+    }
 
     let logoImg = null;
     let toastTimer = null;
@@ -620,9 +635,8 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
     // --- Draw Animated 6-Scene Video Frame ---
     function drawVideoScene(ctx, W, H, tMs) {
       const k = W / 1080;
-      const idx = Math.min(5, Math.floor(tMs / SCENE_MS));
-      const local = (tMs % SCENE_MS) / SCENE_MS;
-      const easeIn = Math.min(1, local / 0.18);
+      const { idx, local } = getSceneTiming(tMs);
+      const easeIn = Math.min(1, local / 0.08);
       const lift = (1 - easeIn) * 24 * k;
 
       drawBg(ctx, W, H);
@@ -902,53 +916,60 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
     const posterCanvas = document.getElementById('posterCanvas');
     const pCtx = posterCanvas.getContext('2d');
     const progressEl = document.getElementById('videoProgress');
+    const voAudio = document.getElementById('voAudio');
 
     let playing = true;
-    let musicOn = false;
+    let voiceOn = false;
     let elapsed = 0;
     let lastTs = performance.now();
     let audioCtx = null;
-    let audioTimer = null;
+    let mediaSrc = null;
+    let streamDest = null;
 
-    function startBeat() {
-      if (audioTimer) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const notes = [440, 523.25, 659.25, 523.25, 349.23, 440, 523.25, 440];
-        let step = 0;
-        audioTimer = setInterval(() => {
-          if (!playing || !musicOn || !audioCtx) return;
-          const t = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(notes[step % notes.length], t);
-          gain.gain.setValueAtTime(0.06, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + 0.4);
-          step++;
-        }, 500);
-      } catch {
-        // Ignore AudioContext restriction
+    function ensureAudioGraph() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        mediaSrc = audioCtx.createMediaElementSource(voAudio);
+        streamDest = audioCtx.createMediaStreamDestination();
+        mediaSrc.connect(audioCtx.destination);
+        mediaSrc.connect(streamDest);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
     }
 
-    function stopBeat() {
-      if (audioTimer) {
-        clearInterval(audioTimer);
-        audioTimer = null;
+    function syncAudioToElapsed() {
+      if (!voAudio) return;
+      if (voiceOn && playing) {
+        ensureAudioGraph();
+        const targetSec = elapsed / 1000;
+        if (Math.abs(voAudio.currentTime - targetSec) > 0.35) {
+          try { voAudio.currentTime = targetSec; } catch {}
+        }
+        voAudio.play().catch(() => {});
+      } else {
+        voAudio.pause();
       }
     }
+
+    voAudio.addEventListener('ended', () => {
+      elapsed = 0;
+      if (playing && voiceOn) {
+        voAudio.currentTime = 0;
+        voAudio.play().catch(() => {});
+      }
+    });
 
     function tick(now) {
       const dt = now - lastTs;
       lastTs = now;
       if (playing) {
-        elapsed = (elapsed + dt) % TOTAL_MS;
+        if (voiceOn && !voAudio.paused && !Number.isNaN(voAudio.currentTime)) {
+          elapsed = Math.min(TOTAL_MS - 1, voAudio.currentTime * 1000);
+        } else {
+          elapsed = (elapsed + dt) % TOTAL_MS;
+        }
       }
       drawVideoScene(vCtx, videoCanvas.width, videoCanvas.height, elapsed);
       progressEl.style.width = `${(elapsed / TOTAL_MS) * 100}%`;
@@ -958,19 +979,22 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
     document.getElementById('playBtn').addEventListener('click', (e) => {
       playing = !playing;
       e.currentTarget.textContent = playing ? '⏸ Jeda' : '▶ Main';
+      syncAudioToElapsed();
     });
 
     document.getElementById('replayBtn').addEventListener('click', () => {
       elapsed = 0;
       playing = true;
       document.getElementById('playBtn').textContent = '⏸ Jeda';
+      try { voAudio.currentTime = 0; } catch {}
+      syncAudioToElapsed();
     });
 
     document.getElementById('muteBtn').addEventListener('click', (e) => {
-      musicOn = !musicOn;
-      e.currentTarget.textContent = musicOn ? '🔊 Muzik: ON' : '🔇 Muzik: OFF';
-      if (musicOn) startBeat();
-      else stopBeat();
+      voiceOn = !voiceOn;
+      e.currentTarget.textContent = voiceOn ? '🗣️ Suara Mengajar: ON' : '🔇 Suara Mengajar: OFF';
+      syncAudioToElapsed();
+      if (voiceOn) showToast('Suara mengajar Bahasa Melayu dihidupkan!');
     });
 
     // --- Download HD 1080x1920 Poster PNG ---
@@ -989,7 +1013,7 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
       showToast('Poster TikTok HD (1080×1920) dimuat turun!');
     });
 
-    // --- Record & Download 24s Video (MediaRecorder) ---
+    // --- Record & Download Voice-Synced Video (MediaRecorder) ---
     document.getElementById('recordBtn').addEventListener('click', async (e) => {
       const btn = e.currentTarget;
       if (!window.MediaRecorder) {
@@ -998,7 +1022,7 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
       }
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       btn.disabled = true;
-      btn.textContent = 'Merakam 24s...';
+      btn.textContent = 'Merakam 62s...';
 
       const recCanvas = document.createElement('canvas');
       recCanvas.width = 1080;
@@ -1006,22 +1030,37 @@ Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dal
       const rCtx = recCanvas.getContext('2d');
       const stream = recCanvas.captureStream(30);
 
+      // Attach voiceover audio track when available
+      try {
+        ensureAudioGraph();
+        if (streamDest) {
+          streamDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+        }
+        voAudio.currentTime = 0;
+        await voAudio.play();
+      } catch {
+        // Proceed with video-only if audio blocked
+      }
+
       const mime = MediaRecorder.isTypeSupported('video/mp4')
         ? 'video/mp4'
-        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-          ? 'video/webm;codecs=vp9'
-          : 'video/webm';
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+          ? 'video/webm;codecs=vp9,opus'
+          : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+            ? 'video/webm;codecs=vp9'
+            : 'video/webm';
 
       const chunks = [];
       const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_500_000 });
       mr.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
       mr.onstop = () => {
+        voAudio.pause();
         const blob = new Blob(chunks, { type: mime });
         const ext = mime.includes('mp4') ? 'mp4' : 'webm';
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `video-cara-guna-tiktok.${ext}`;
+        a.download = `video-cara-guna-tiktok-bersuara.${ext}`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
