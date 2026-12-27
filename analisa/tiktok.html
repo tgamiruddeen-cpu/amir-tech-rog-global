@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a15" />
+  <title>Studio TikTok (Video &amp; Poster 9:16) — AMIR TECH ROG Analisa Aircond</title>
+  <link rel="icon" type="image/jpeg" href="./assets/amir-tech-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040914;
+      --surface: rgba(10, 22, 42, 0.88);
+      --gold: #f7c954;
+      --gold-bright: #ffe28a;
+      --aurora: #00e5c3;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --ink: #f6fbff;
+      --muted: #a6bdd3;
+      --border: rgba(56, 189, 248, 0.22);
+      --font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(0, 229, 195, 0.14), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 95% 40%, rgba(247, 201, 84, 0.1), transparent 65%),
+        #030812;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 11, 24, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(247, 201, 84, 0.26);
+    }
+
+    .tb-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(12, 26, 50, 0.9);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, filter 0.18s ease;
+    }
+
+    .tb-btn:hover { border-color: var(--aurora); }
+    .tb-btn:active { transform: scale(0.97); }
+    .tb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .tb-btn.primary {
+      background: linear-gradient(120deg, var(--gold-bright), var(--gold), var(--aurora));
+      color: #04121f;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .tb-btn.emerald {
+      background: linear-gradient(120deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: rgba(247, 201, 84, 0.14);
+      border: 1px solid rgba(247, 201, 84, 0.48);
+      margin-bottom: 10px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .page-head h1 em {
+      font-style: normal;
+      background: linear-gradient(95deg, var(--aurora), var(--sky), var(--gold-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .page-head p {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 22px 54px -22px rgba(0, 0, 0, 0.8);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.06rem;
+      font-weight: 800;
+    }
+
+    .badge-916 {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 195, 0.14);
+      border: 1px solid rgba(0, 229, 195, 0.42);
+      color: var(--aurora);
+      white-space: nowrap;
+    }
+
+    .preview-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 14px;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(247, 201, 84, 0.55);
+      background: #030812;
+      box-shadow: 0 18px 44px -16px rgba(0, 229, 195, 0.35);
+      position: relative;
+    }
+
+    .preview-frame canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .progress-bar {
+      width: 100%;
+      max-width: 340px;
+      height: 6px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--aurora), var(--sky), var(--gold));
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .copy-section {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .copy-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .copy-box {
+      width: 100%;
+      min-height: 210px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      background: rgba(4, 12, 26, 0.9);
+      color: #e6f2fc;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+
+    .script-row {
+      display: flex;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+    }
+
+    .script-row:last-child { border-bottom: none; }
+
+    .script-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      min-width: 58px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 99;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0c1a32;
+      color: #f1f7fd;
+      border: 1.5px solid var(--aurora);
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="tb-group">
+      <a class="tb-btn" href="./poster.html">← Poster A4 / 4:5</a>
+      <a class="tb-btn" href="./">← Aplikasi Analisa</a>
+    </div>
+    <div class="tb-group">
+      <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold-bright); font-weight: 700;">STUDIO TIKTOK 9:16</span>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="page-head">
+      <div class="eyebrow">✦ KANDUNGAN TIKTOK SIAP POST · 9:16 FULL HD ✦</div>
+      <h1>Poster &amp; Video <em>Cara Guna</em> TikTok</h1>
+      <p>Gunakan pratonton video animasi 24 saat, muat turun poster 9:16 (dengan kod QR sebenar ke <strong>amirtechrog.my/analisa</strong>), serta salin kapsyen, hashtag &amp; skrip voiceover terus ke TikTok.</p>
+    </header>
+
+    <section class="studio-grid">
+      <!-- Video Cara Guna (9:16 Animated Player & Recorder) -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Video Cara Guna (24 Saat)</h2>
+          <span class="badge-916">9:16 · 1080×1920</span>
+        </div>
+        <div class="preview-frame">
+          <canvas id="videoCanvas" width="540" height="960" aria-label="Pratonton video animasi cara guna aplikasi"></canvas>
+        </div>
+        <div class="progress-bar"><div id="videoProgress" class="progress-fill"></div></div>
+        <div class="controls">
+          <button id="playBtn" type="button" class="tb-btn primary">⏸ Jeda</button>
+          <button id="replayBtn" type="button" class="tb-btn">↺ Ulang</button>
+          <button id="muteBtn" type="button" class="tb-btn">🔇 Muzik: OFF</button>
+          <button id="recordBtn" type="button" class="tb-btn emerald">⬇ Rakam &amp; Muat Turun Video</button>
+        </div>
+      </article>
+
+      <!-- Poster TikTok 9:16 -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Poster TikTok 9:16 (HD PNG)</h2>
+          <span class="badge-916">1080×1920 · QR</span>
+        </div>
+        <div class="preview-frame">
+          <canvas id="posterCanvas" width="540" height="960" aria-label="Pratonton poster TikTok 9:16"></canvas>
+        </div>
+        <div class="controls">
+          <button id="dlPosterBtn" type="button" class="tb-btn primary">⬇ Muat Turun Poster TikTok (PNG HD)</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="copy-section">
+      <!-- Kapsyen & Hashtag -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Kapsyen &amp; Hashtag TikTok</h2>
+          <button id="copyCaptionBtn" type="button" class="tb-btn primary" style="min-height:34px;font-size:0.78rem;">Salin Kapsyen</button>
+        </div>
+        <div id="captionBox" class="copy-box">Aircond kereta kurang sejuk? Jangan terus tambah gas tanpa tahu punca sebenar! ❄️🚗
+
+Sekarang pelanggan AMIR TECH ROG GLOBAL boleh semak punca &amp; anggaran kos dalam 45 saat — PERCUMA!
+
+1️⃣ Pilih masalah aircond
+2️⃣ Pilih masa berlaku &amp; tanda lain
+3️⃣ Isi model, tahun &amp; no. WhatsApp
+4️⃣ Terus keluar punca berkemungkinan, anggaran kos &amp; hantar laporan ke WhatsApp bengkel!
+
+📲 Klik link di bio atau buka: amirtechrog.my/analisa
+📍 Lot 257, Kg. Hutan Banggol, PCB, Kota Bharu, Kelantan
+📞 WhatsApp: 013-313 3519
+
+#aircondkereta #servisaircondkereta #amirtechrog #kotabharu #kelantan #tipskereta #bengkelkereta #flushingaircond #keretamalaysia #fypmalaysia</div>
+      </article>
+
+      <!-- Skrip Voiceover 24 Saat -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Skrip Voiceover (24 Saat)</h2>
+          <button id="copyScriptBtn" type="button" class="tb-btn primary" style="min-height:34px;font-size:0.78rem;">Salin Skrip</button>
+        </div>
+        <div id="scriptList">
+          <div class="script-row"><span class="script-time">0–4s</span><span>"Aircond kereta kurang sejuk? Jangan terus tambah gas dulu!"</span></div>
+          <div class="script-row"><span class="script-time">4–8s</span><span>"Buka aplikasi Analisa Pantas AMIR TECH — percuma 45 saat. Langkah satu, pilih masalah utama kereta anda."</span></div>
+          <div class="script-row"><span class="script-time">8–12s</span><span>"Langkah dua dan tiga, pilih bila paling kerap panas dan tanda tambahan seperti bunyi atau bau."</span></div>
+          <div class="script-row"><span class="script-time">12–16s</span><span>"Langkah empat, isi model kereta, tahun dan nombor WhatsApp anda."</span></div>
+          <div class="script-row"><span class="script-time">16–20s</span><span>"Terus keluar anggaran punca, tahap kecemasan, rujukan kos dan laporan lengkap ke WhatsApp bengkel!"</span></div>
+          <div class="script-row"><span class="script-time">20–24s</span><span>"Klik link di bio atau imbas kod QR di amirtechrog.my/analisa sekarang!"</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { encodeQrMatrix } from './js/qr.js';
+
+    const TARGET_URL = 'https://amirtechrog.my/analisa/';
+    const LOGO_URL = './assets/amir-tech-logo.jpg';
+    const TOTAL_MS = 24000;
+    const SCENE_MS = 4000;
+    const qrData = encodeQrMatrix(TARGET_URL);
+
+    let logoImg = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawBg(ctx, W, H) {
+      const g = ctx.createLinearGradient(0, 0, W * 0.25, H);
+      g.addColorStop(0, '#061124');
+      g.addColorStop(0.5, '#050d1c');
+      g.addColorStop(1, '#030812');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      const g1 = ctx.createRadialGradient(W * 0.5, H * 0.04, 10, W * 0.5, H * 0.08, W * 0.72);
+      g1.addColorStop(0, 'rgba(247,201,84,0.24)');
+      g1.addColorStop(1, 'rgba(247,201,84,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W * 0.85, H * 0.55, 10, W * 0.85, H * 0.55, W * 0.65);
+      g2.addColorStop(0, 'rgba(0,229,195,0.22)');
+      g2.addColorStop(1, 'rgba(0,229,195,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      roundRect(ctx, W * 0.026, W * 0.026, W * 0.948, H - W * 0.052, W * 0.035);
+      ctx.strokeStyle = 'rgba(247,201,84,0.55)';
+      ctx.lineWidth = W * 0.004;
+      ctx.stroke();
+    }
+
+    function drawQr(ctx, centerX, topY, size) {
+      const quiet = 4;
+      const full = qrData.size + quiet * 2;
+      const mod = Math.floor(size / full);
+      const total = mod * full;
+      const x0 = Math.round(centerX - total / 2);
+      const y0 = Math.round(topY);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x0, y0, total, total);
+      ctx.fillStyle = '#000000';
+      for (let r = 0; r < qrData.size; r++) {
+        for (let c = 0; c < qrData.size; c++) {
+          if (qrData.matrix[r][c] === 1) {
+            ctx.fillRect(x0 + (c + quiet) * mod, y0 + (r + quiet) * mod, mod, mod);
+          }
+        }
+      }
+      return total;
+    }
+
+    function drawLogo(ctx, x, y, s, rad) {
+      if (logoImg) {
+        ctx.save();
+        roundRect(ctx, x, y, s, s, rad);
+        ctx.clip();
+        ctx.drawImage(logoImg, x, y, s, s);
+        ctx.restore();
+      } else {
+        roundRect(ctx, x, y, s, s, rad);
+        ctx.fillStyle = '#07162d';
+        ctx.fill();
+      }
+      roundRect(ctx, x, y, s, s, rad);
+      ctx.strokeStyle = '#f7c954';
+      ctx.lineWidth = Math.max(2, s * 0.028);
+      ctx.stroke();
+    }
+
+    // --- Draw 9:16 Poster ---
+    function drawPoster(ctx, W, H) {
+      const k = W / 1080;
+      drawBg(ctx, W, H);
+      drawLogo(ctx, 84 * k, 150 * k, 138 * k, 24 * k);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#ffe28a';
+      ctx.font = `900 ${46 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('AMIR TECH ROG GLOBAL', 248 * k, 162 * k);
+      ctx.fillStyle = '#00e5c3';
+      ctx.font = `800 ${24 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('PAKAR AIRCOND KERETA · KOTA BHARU', 248 * k, 222 * k);
+      ctx.fillStyle = '#b5cbe0';
+      ctx.font = `700 ${20 * k}px "JetBrains Mono", monospace`;
+      ctx.fillText('SSM: 202403182465 (KT0572654-K)', 248 * k, 258 * k);
+
+      ctx.fillStyle = '#00e5c3';
+      ctx.fillRect(84 * k, 326 * k, 912 * k, 3 * k);
+
+      roundRect(ctx, 165 * k, 366 * k, 750 * k, 56 * k, 28 * k);
+      ctx.fillStyle = 'rgba(247,201,84,0.14)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(247,201,84,0.72)';
+      ctx.lineWidth = 2.5 * k;
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffe28a';
+      ctx.font = `800 ${22 * k}px "JetBrains Mono", monospace`;
+      ctx.fillText('APLIKASI ANALISA PANTAS · PERCUMA · 45 SAAT', W / 2, 394 * k);
+
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `900 ${68 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('AIRCOND KERETA', W / 2, 452 * k);
+      ctx.fillStyle = '#00e5c3';
+      ctx.fillText('KURANG SEJUK?', W / 2, 530 * k);
+      ctx.fillStyle = '#ffe28a';
+      ctx.font = `800 ${29 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('Semak Punca & Anggaran Kos Sebelum ke Bengkel!', W / 2, 616 * k);
+
+      const steps = [
+        ['01', 'Pilih Masalah', 'Kurang sejuk, bau, bunyi', 84, 675],
+        ['02', 'Bila Berlaku', 'Masa jem, siang atau selalu', 552, 675],
+        ['03', 'Isi Kereta & No.', 'Model, tahun & WhatsApp', 84, 838],
+        ['04', 'Terima Keputusan', 'Terus hantar ke WhatsApp!', 552, 838],
+      ];
+      steps.forEach(([num, t, d, x, y], idx) => {
+        roundRect(ctx, x * k, y * k, 444 * k, 142 * k, 22 * k);
+        ctx.fillStyle = 'rgba(9,24,46,0.92)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,229,195,0.5)';
+        ctx.lineWidth = 2.5 * k;
+        ctx.stroke();
+
+        roundRect(ctx, (x + 22) * k, (y + 20) * k, 62 * k, 32 * k, 16 * k);
+        ctx.fillStyle = '#00e5c3';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#031522';
+        ctx.font = `800 ${19 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText(num, (x + 53) * k, (y + 36) * k);
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#f4faff';
+        ctx.font = `800 ${29 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(t, (x + 22) * k, (y + 64) * k);
+        ctx.fillStyle = idx === 3 ? '#00e5c3' : '#9db6cc';
+        ctx.font = `700 ${21 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText(d, (x + 22) * k, (y + 102) * k);
+      });
+
+      roundRect(ctx, 310 * k, 1022 * k, 460 * k, 54 * k, 24 * k);
+      ctx.fillStyle = '#f7c954';
+      ctx.fill();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#0b1628';
+      ctx.font = `800 ${24 * k}px "JetBrains Mono", monospace`;
+      ctx.fillText('IMBAS KOD QR DI SINI', W / 2, 1048 * k);
+
+      roundRect(ctx, 270 * k, 1068 * k, 540 * k, 520 * k, 32 * k);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#f7c954';
+      ctx.lineWidth = 6 * k;
+      ctx.stroke();
+
+      drawQr(ctx, W / 2, 1094 * k, 385 * k);
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#06182c';
+      ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+      ctx.fillText('amirtechrog.my/analisa', W / 2, 1492 * k);
+      ctx.fillStyle = '#047857';
+      ctx.font = `700 ${20 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('Boleh dipasang di telefon (Android & iOS)', W / 2, 1538 * k);
+
+      roundRect(ctx, 250 * k, 1618 * k, 580 * k, 66 * k, 33 * k);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+      ctx.fillText('WhatsApp: 013-313 3519', W / 2, 1651 * k);
+
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#ffe28a';
+      ctx.font = `700 ${21 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('Ahad - Khamis · 10 pg - 6 ptg (Rehat 1-2 ptg) · Jumaat & Sabtu Tutup', W / 2, 1704 * k);
+      ctx.fillStyle = '#d6e6f5';
+      ctx.font = `600 ${20 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('Lot 257, Kg. Hutan Banggol, PCB, 15350 Kota Bharu, Kelantan', W / 2, 1742 * k);
+      ctx.fillStyle = '#00e5c3';
+      ctx.font = `700 ${21 * k}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('Fokus pada punca — bukan sekadar tambah gas!', W / 2, 1784 * k);
+    }
+
+    // --- Draw Animated 6-Scene Video Frame ---
+    function drawVideoScene(ctx, W, H, tMs) {
+      const k = W / 1080;
+      const idx = Math.min(5, Math.floor(tMs / SCENE_MS));
+      const local = (tMs % SCENE_MS) / SCENE_MS;
+      const easeIn = Math.min(1, local / 0.18);
+      const lift = (1 - easeIn) * 24 * k;
+
+      drawBg(ctx, W, H);
+      ctx.save();
+      ctx.globalAlpha = easeIn;
+      ctx.translate(0, lift);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+
+      if (idx === 0) {
+        drawLogo(ctx, 420 * k, 290 * k, 240 * k, 38 * k);
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `800 ${28 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('AMIR TECH ROG GLOBAL · KOTA BHARU', W / 2, 576 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${76 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('AIRCOND KERETA', W / 2, 760 * k);
+        ctx.fillStyle = '#00e5c3';
+        ctx.fillText('KURANG SEJUK?', W / 2, 855 * k);
+        roundRect(ctx, 120 * k, 1080 * k, 840 * k, 180 * k, 28 * k);
+        ctx.fillStyle = 'rgba(9,24,46,0.92)';
+        ctx.fill();
+        ctx.strokeStyle = '#00e5c3';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `800 ${40 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Jangan terus tambah gas!', W / 2, 1122 * k);
+        ctx.fillStyle = '#d6e6f5';
+        ctx.font = `600 ${30 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Semak punca dalam 45 saat — PERCUMA', W / 2, 1185 * k);
+        roundRect(ctx, 220 * k, 1340 * k, 640 * k, 82 * k, 41 * k);
+        ctx.fillStyle = '#00e5c3';
+        ctx.fill();
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#031522';
+        ctx.font = `900 ${34 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('CARA GUNA (4 LANGKAH) →', W / 2, 1381 * k);
+      } else if (idx === 1) {
+        ctx.fillStyle = '#00e5c3';
+        ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('LANGKAH 1 DARIPADA 4', W / 2, 210 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${54 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('PILIH MASALAH UTAMA', W / 2, 265 * k);
+        roundRect(ctx, 84 * k, 390 * k, 912 * k, 1020 * k, 42 * k);
+        ctx.fillStyle = 'rgba(9,21,40,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#00e5c3';
+        ctx.fillRect(140 * k, 470 * k, 200 * k, 18 * k);
+        const items = ['Sejuk sikit / lambat sejuk', 'Sejuk bila memandu, panas bila jem', 'Keluar angin panas sahaja', 'Berbau busuk / air menitik'];
+        items.forEach((lbl, i) => {
+          const y = 620 + i * 165;
+          const active = i === 1;
+          roundRect(ctx, 140 * k, y * k, 800 * k, 132 * k, 22 * k);
+          ctx.fillStyle = active ? 'rgba(0,229,195,0.18)' : 'rgba(12,28,52,0.95)';
+          ctx.fill();
+          ctx.strokeStyle = active ? '#00e5c3' : 'rgba(56,189,248,0.28)';
+          ctx.lineWidth = (active ? 5 : 2) * k;
+          ctx.stroke();
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = active ? '#ffffff' : '#c9ddef';
+          ctx.font = `800 ${31 * k}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(lbl, 178 * k, (y + 66) * k);
+          if (active) {
+            roundRect(ctx, 760 * k, (y + 42) * k, 150 * k, 46 * k, 23 * k);
+            ctx.fillStyle = '#f7c954';
+            ctx.fill();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#031522';
+            ctx.font = `800 ${21 * k}px "JetBrains Mono", monospace`;
+            ctx.fillText('DIPILIH', 835 * k, (y + 65) * k);
+          }
+        });
+      } else if (idx === 2) {
+        ctx.fillStyle = '#00e5c3';
+        ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('LANGKAH 2 & 3 DARIPADA 4', W / 2, 210 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${54 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('MASA & TANDA LAIN', W / 2, 265 * k);
+        roundRect(ctx, 84 * k, 390 * k, 912 * k, 1020 * k, 42 * k);
+        ctx.fillStyle = 'rgba(9,21,40,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(56,189,248,0.45)';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#00e5c3';
+        ctx.fillRect(140 * k, 470 * k, 600 * k, 18 * k);
+        const blocks = [
+          ['A. Bila paling kerap terasa?', 'Waktu berhenti / jem', '#00e5c3', 590],
+          ['B. Rekod servis terakhir', 'Lebih 1–2 tahun tak servis', '#f7c954', 850],
+          ['C. Tanda tambahan', 'Tiada tanda tambahan yang perasan', '#38bdf8', 1110],
+        ];
+        blocks.forEach(([q, a, col, y]) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffe28a';
+          ctx.font = `800 ${32 * k}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(q, 140 * k, y * k);
+          roundRect(ctx, 140 * k, (y + 58) * k, 800 * k, 128 * k, 22 * k);
+          ctx.fillStyle = 'rgba(12,32,56,0.95)';
+          ctx.fill();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 4 * k;
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `800 ${34 * k}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(a, 180 * k, (y + 104) * k);
+        });
+      } else if (idx === 3) {
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('LANGKAH 4 DARIPADA 4', W / 2, 210 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${54 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('ISI BUTIRAN KERETA', W / 2, 265 * k);
+        roundRect(ctx, 84 * k, 390 * k, 912 * k, 1020 * k, 42 * k);
+        ctx.fillStyle = 'rgba(9,21,40,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#f7c954';
+        ctx.fillRect(140 * k, 470 * k, 800 * k, 18 * k);
+        ctx.textAlign = 'left';
+        const fields = [
+          ['Model Kereta *', 'Perodua Myvi 1.5', 610, '#00e5c3'],
+          ['Tahun *', '2020', 800, '#ffe28a'],
+          ['No. Telefon / WhatsApp Anda *', '012-345 6789', 990, '#00e5c3'],
+        ];
+        fields.forEach(([lbl, val, y, c]) => {
+          ctx.fillStyle = '#d6e6f5';
+          ctx.font = `700 ${28 * k}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(lbl, 140 * k, y * k);
+          roundRect(ctx, 140 * k, (y + 46) * k, 800 * k, 98 * k, 20 * k);
+          ctx.fillStyle = '#071224';
+          ctx.fill();
+          ctx.strokeStyle = c;
+          ctx.lineWidth = 3 * k;
+          ctx.stroke();
+          ctx.fillStyle = c;
+          ctx.font = `800 ${36 * k}px "JetBrains Mono", monospace`;
+          ctx.fillText(val, 178 * k, (y + 78) * k);
+        });
+        roundRect(ctx, 140 * k, 1230 * k, 800 * k, 104 * k, 24 * k);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${31 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Lihat Keputusan & Hantar WhatsApp →', W / 2, 1282 * k);
+      } else if (idx === 4) {
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('KEPUTUSAN SERTA-MERTA', W / 2, 210 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${54 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('TAHU PUNCA & KOS', W / 2, 265 * k);
+        roundRect(ctx, 84 * k, 390 * k, 912 * k, 1020 * k, 42 * k);
+        ctx.fillStyle = 'rgba(9,21,40,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        roundRect(ctx, 130 * k, 445 * k, 820 * k, 170 * k, 24 * k);
+        ctx.fillStyle = 'rgba(245,158,11,0.18)';
+        ctx.fill();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 3 * k;
+        ctx.stroke();
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = `800 ${24 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('PERLU PERHATIAN', 168 * k, 476 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${34 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('PERLU SEMAKAN DI BENGKEL SEGERA', 168 * k, 518 * k);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = `700 ${24 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Perodua Myvi 1.5 (2020) · 012-345 6789', 168 * k, 566 * k);
+
+        roundRect(ctx, 130 * k, 645 * k, 820 * k, 240 * k, 24 * k);
+        ctx.fillStyle = 'rgba(247,201,84,0.12)';
+        ctx.fill();
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 4 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `800 ${24 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('PUNCA UTAMA #1', 168 * k, 678 * k);
+        ctx.textAlign = 'right';
+        ctx.font = `900 ${52 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('62%', 910 * k, 670 * k);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${36 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Kipas Condenser Lemah / Rosak', 168 * k, 725 * k);
+        roundRect(ctx, 168 * k, 790 * k, 740 * k, 26 * k, 13 * k);
+        ctx.fillStyle = '#183254';
+        ctx.fill();
+        const barW = 460 * Math.min(1, local * 2.2);
+        roundRect(ctx, 168 * k, 790 * k, barW * k, 26 * k, 13 * k);
+        ctx.fillStyle = '#00e5c3';
+        ctx.fill();
+
+        roundRect(ctx, 130 * k, 920 * k, 820 * k, 180 * k, 24 * k);
+        ctx.fillStyle = 'rgba(12,28,52,0.95)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2.5 * k;
+        ctx.stroke();
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = `800 ${24 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('RUJUKAN KOS: Diagnosis RM50 · Kipas RM280–580+', 168 * k, 990 * k);
+
+        roundRect(ctx, 130 * k, 1135 * k, 820 * k, 210 * k, 24 * k);
+        ctx.fillStyle = 'rgba(16,185,129,0.22)';
+        ctx.fill();
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 4 * k;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = `900 ${34 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('Terus Dibuka di WhatsApp!', W / 2, 1185 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${30 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('013-313 3519', W / 2, 1255 * k);
+      } else {
+        drawLogo(ctx, 440 * k, 200 * k, 200 * k, 36 * k);
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `900 ${46 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('AMIR TECH ROG GLOBAL', W / 2, 430 * k);
+        ctx.fillStyle = '#00e5c3';
+        ctx.font = `900 ${42 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('KLIK LINK DI BIO / IMBAS QR!', W / 2, 502 * k);
+        roundRect(ctx, 270 * k, 610 * k, 540 * k, 56 * k, 24 * k);
+        ctx.fillStyle = '#f7c954';
+        ctx.fill();
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#0b1628';
+        ctx.font = `800 ${26 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('IMBAS KOD QR SEKARANG', W / 2, 638 * k);
+        roundRect(ctx, 230 * k, 660 * k, 620 * k, 600 * k, 36 * k);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 7 * k;
+        ctx.stroke();
+        drawQr(ctx, W / 2, 696 * k, 440 * k);
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#06182c';
+        ctx.font = `800 ${34 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('amirtechrog.my/analisa', W / 2, 1156 * k);
+        ctx.fillStyle = '#047857';
+        ctx.font = `800 ${23 * k}px "Plus Jakarta Sans", sans-serif`;
+        ctx.fillText('PERCUMA · ANDROID & iOS', W / 2, 1206 * k);
+        roundRect(ctx, 210 * k, 1325 * k, 660 * k, 82 * k, 41 * k);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `800 ${34 * k}px "JetBrains Mono", monospace`;
+        ctx.fillText('WhatsApp: 013-313 3519', W / 2, 1366 * k);
+      }
+      ctx.restore();
+    }
+
+    // --- Video Playback Loop ---
+    const videoCanvas = document.getElementById('videoCanvas');
+    const vCtx = videoCanvas.getContext('2d');
+    const posterCanvas = document.getElementById('posterCanvas');
+    const pCtx = posterCanvas.getContext('2d');
+    const progressEl = document.getElementById('videoProgress');
+
+    let playing = true;
+    let musicOn = false;
+    let elapsed = 0;
+    let lastTs = performance.now();
+    let audioCtx = null;
+    let audioTimer = null;
+
+    function startBeat() {
+      if (audioTimer) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const notes = [440, 523.25, 659.25, 523.25, 349.23, 440, 523.25, 440];
+        let step = 0;
+        audioTimer = setInterval(() => {
+          if (!playing || !musicOn || !audioCtx) return;
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(notes[step % notes.length], t);
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.4);
+          step++;
+        }, 500);
+      } catch {
+        // Ignore AudioContext restriction
+      }
+    }
+
+    function stopBeat() {
+      if (audioTimer) {
+        clearInterval(audioTimer);
+        audioTimer = null;
+      }
+    }
+
+    function tick(now) {
+      const dt = now - lastTs;
+      lastTs = now;
+      if (playing) {
+        elapsed = (elapsed + dt) % TOTAL_MS;
+      }
+      drawVideoScene(vCtx, videoCanvas.width, videoCanvas.height, elapsed);
+      progressEl.style.width = `${(elapsed / TOTAL_MS) * 100}%`;
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById('playBtn').addEventListener('click', (e) => {
+      playing = !playing;
+      e.currentTarget.textContent = playing ? '⏸ Jeda' : '▶ Main';
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      elapsed = 0;
+      playing = true;
+      document.getElementById('playBtn').textContent = '⏸ Jeda';
+    });
+
+    document.getElementById('muteBtn').addEventListener('click', (e) => {
+      musicOn = !musicOn;
+      e.currentTarget.textContent = musicOn ? '🔊 Muzik: ON' : '🔇 Muzik: OFF';
+      if (musicOn) startBeat();
+      else stopBeat();
+    });
+
+    // --- Download HD 1080x1920 Poster PNG ---
+    document.getElementById('dlPosterBtn').addEventListener('click', async () => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const off = document.createElement('canvas');
+      off.width = 1080;
+      off.height = 1920;
+      drawPoster(off.getContext('2d'), 1080, 1920);
+      const a = document.createElement('a');
+      a.download = 'poster-tiktok-amirtech-9x16.png';
+      a.href = off.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Poster TikTok HD (1080×1920) dimuat turun!');
+    });
+
+    // --- Record & Download 24s Video (MediaRecorder) ---
+    document.getElementById('recordBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      if (!window.MediaRecorder) {
+        showToast('Pelayar tidak menyokong rakaman video.');
+        return;
+      }
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      btn.disabled = true;
+      btn.textContent = 'Merakam 24s...';
+
+      const recCanvas = document.createElement('canvas');
+      recCanvas.width = 1080;
+      recCanvas.height = 1920;
+      const rCtx = recCanvas.getContext('2d');
+      const stream = recCanvas.captureStream(30);
+
+      const mime = MediaRecorder.isTypeSupported('video/mp4')
+        ? 'video/mp4'
+        : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : 'video/webm';
+
+      const chunks = [];
+      const mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_500_000 });
+      mr.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+      mr.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `video-cara-guna-tiktok.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        btn.disabled = false;
+        btn.textContent = '⬇ Rakam & Muat Turun Video';
+        showToast(`Video (${a.download}) berjaya dimuat turun!`);
+      };
+
+      const start = performance.now();
+      mr.start();
+      const timer = setInterval(() => {
+        const t = performance.now() - start;
+        drawVideoScene(rCtx, 1080, 1920, Math.min(t, TOTAL_MS - 1));
+        if (t >= TOTAL_MS) {
+          clearInterval(timer);
+          mr.stop();
+        }
+      }, 33);
+    });
+
+    // --- Copy Buttons ---
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`${label} berjaya disalin!`);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`${label} berjaya disalin!`);
+      }
+    }
+
+    document.getElementById('copyCaptionBtn').addEventListener('click', () => {
+      copyText(document.getElementById('captionBox').textContent.trim(), 'Kapsyen & hashtag');
+    });
+
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      const rows = Array.from(document.querySelectorAll('.script-row'))
+        .map((r) => `${r.querySelector('.script-time').textContent}: ${r.querySelectorAll('span')[1].textContent}`)
+        .join('\n');
+      copyText(rows, 'Skrip voiceover');
+    });
+
+    // --- Init Logo & Start Render ---
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      logoImg = img;
+      drawPoster(pCtx, posterCanvas.width, posterCanvas.height);
+    };
+    img.onerror = () => {
+      drawPoster(pCtx, posterCanvas.width, posterCanvas.height);
+    };
+    img.src = LOGO_URL;
+    drawPoster(pCtx, posterCanvas.width, posterCanvas.height);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
