@@ -593,6 +593,65 @@ a {
   align-items: flex-start;
 }
 
+/* Dedicated App Visitor & Diagnosis Stats Card */
+.stats-card {
+  margin-top: 14px;
+  padding: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-tile {
+  background: color-mix(in srgb, var(--bg-alt) 82%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 6px;
+  text-align: center;
+}
+
+.stat-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.stat-val.accent {
+  color: var(--accent);
+}
+
+.stat-val.gold {
+  color: var(--gold-bright);
+}
+
+[data-theme="light"] .stat-val.gold {
+  color: var(--gold);
+}
+
+.stat-val.aurora {
+  color: var(--aurora);
+}
+
+.stat-lbl {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stats-note {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 /* Wizard Header & Progress */
 .wizard-top {
   display: flex;

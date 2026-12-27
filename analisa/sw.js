@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amirtech-ac-v2';
+const CACHE_NAME = 'amirtech-ac-v3';
 
 const PRECACHE_URLS = [
   './',
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   './css/styles.css',
   './js/data.js',
   './js/engine.js',
+  './js/analytics.js',
   './js/app.js',
   './assets/icon.svg',
   './assets/icon-192.png',

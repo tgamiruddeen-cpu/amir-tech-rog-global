@@ -13,6 +13,11 @@ import {
   getWorkshopStatus,
   normalizeMalaysianPhone,
 } from './engine.js';
+import {
+  getCachedAnalisaStats,
+  initAnalisaCounter,
+  trackAnalisaCompleted,
+} from './analytics.js';
 
 const STORAGE_HISTORY = 'amirtech_ac_history_v1';
 const STORAGE_THEME = 'amirtech_ac_theme_v1';
@@ -25,6 +30,7 @@ const state = {
   form: createEmptyForm(),
   currentResult: null,
   history: loadHistory(),
+  appStats: getCachedAnalisaStats(),
   deferredInstallPrompt: null,
   isStandalone: window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true,
 };
@@ -173,7 +179,47 @@ function updateWorkshopStatusUI() {
   return status;
 }
 
-// Formatting helpers
+function formatStatVal(value) {
+  if (typeof value !== 'number' || Number.isNaN(value)) return '--';
+  return value.toLocaleString('ms-MY');
+}
+
+function renderAnalisaStatsCardHtml() {
+  const s = state.appStats;
+  return `
+    <div class="card stats-card" aria-label="Statistik Aplikasi Analisa Pantas">
+      <h3 class="card-title">Statistik Aplikasi</h3>
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="stat-val accent" data-stat="total_visits">${formatStatVal(s?.total_visits)}</span>
+          <span class="stat-lbl">Pelawat App</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-val gold" data-stat="today_visits">${formatStatVal(s?.today_visits)}</span>
+          <span class="stat-lbl">Hari Ini</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-val aurora" data-stat="total_analyses">${formatStatVal(s?.total_analyses)}</span>
+          <span class="stat-lbl">Analisa Selesai</span>
+        </div>
+      </div>
+      <p class="stats-note">Kiraan khusus untuk Aplikasi Analisa Pantas (asing daripada laman utama amirtechrog.my). Tiada alamat IP disimpan.</p>
+    </div>
+  `;
+}
+
+function updateStatsDom(stats) {
+  if (!stats) return;
+  state.appStats = stats;
+  document.querySelectorAll('[data-stat]').forEach((el) => {
+    const key = el.dataset.stat;
+    if (Object.prototype.hasOwnProperty.call(stats, key)) {
+      el.textContent = formatStatVal(stats[key]);
+    }
+  });
+}
+
+// Formats
 function formatDateMy(iso) {
   try {
     const d = new Date(iso);
@@ -294,6 +340,8 @@ function renderWelcomeHtml() {
     `
         : ''
     }
+
+    ${renderAnalisaStatsCardHtml()}
 
     <div class="trust-note">
       <span class="info-icon">${iconSvg('info')}</span>
@@ -637,6 +685,7 @@ function bindWizardEvents(container) {
         const result = analyzeAircond(state.form);
         state.currentResult = result;
         addHistoryItem(result);
+        trackAnalisaCompleted(updateStatsDom);
         state.view = 'result';
         renderAnalisa();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -982,6 +1031,8 @@ function renderBengkel() {
       </div>
       <p class="disclaimer">Harga muktamad dan terma jaminan kerja akan disahkan terus oleh pihak bengkel selepas pemeriksaan fizikal kenderaan anda.</p>
     </div>
+
+    ${renderAnalisaStatsCardHtml()}
   `;
 }
 
@@ -1038,6 +1089,7 @@ function init() {
   }
 
   renderAnalisa();
+  initAnalisaCounter(updateStatsDom);
 }
 
 init();

@@ -13,6 +13,11 @@ export const WORKSHOP = {
   hoursSummary: 'Ahad – Khamis, 10:00 pagi – 6:00 petang (Rehat 1:00 – 2:00 petang) · Jumaat & Sabtu Tutup',
 };
 
+export const ANALYTICS_CONFIG = {
+  supabaseUrl: 'https://gubkcbnjknvhtntkyrqd.supabase.co',
+  publishableKey: 'sb_publishable_Qk4tgU4mN4k5p32lVN3I_w_1VAI7cJP',
+};
+
 export const PRIMARY_SYMPTOMS = [
   {
     id: 'kurang_sejuk',
