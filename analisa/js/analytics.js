@@ -93,3 +93,46 @@ export async function trackAnalisaCompleted(onUpdate) {
     return null;
   }
 }
+
+export async function saveAnalisaLead(result) {
+  try {
+    const { supabaseUrl, publishableKey } = ANALYTICS_CONFIG;
+    if (!supabaseUrl || !publishableKey || !result?.input) return false;
+
+    const topCause = result.topCauses?.[0];
+    const payload = {
+      p_customer_name: result.input.customerName || '',
+      p_customer_phone: result.input.customerPhone || '',
+      p_vehicle_type: result.input.vehicleType || 'petrol_diesel',
+      p_brand: result.input.brand || '',
+      p_model: result.input.model || '',
+      p_year: result.input.year || '',
+      p_primary_symptom: result.input.primarySymptom || '',
+      p_timing: result.input.timing || '',
+      p_service_history: result.input.serviceHistory || '',
+      p_extra_signs: Array.isArray(result.input.extraSigns) ? result.input.extraSigns : [],
+      p_notes: result.input.notes || '',
+      p_urgency_level: result.urgency?.level || 'low',
+      p_top_cause: topCause?.title || '',
+      p_top_cause_pct: Number(topCause?.percentage ?? 0),
+      p_top_causes: (result.topCauses || []).map((c) => ({
+        id: c.id,
+        title: c.title,
+        percentage: c.percentage,
+      })),
+    };
+
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/save_analisa_lead`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: publishableKey,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    return response.ok;
+  } catch {
+    return false;
+  }
+}

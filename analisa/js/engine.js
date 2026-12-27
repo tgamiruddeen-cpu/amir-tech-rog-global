@@ -271,6 +271,7 @@ export function normalizeMalaysianPhone(rawPhone) {
 export function buildWhatsAppReport(result) {
   const carParts = [result.input.brand, result.input.model].filter(Boolean).join(' ').trim();
   const carLabel = carParts || 'Tidak dinyatakan';
+  const yearLabel = result.input.year || 'Tidak dinyatakan';
   const typeLabel = result.input.vehicleType === 'hybrid_ev' ? 'Hybrid / EV' : 'Petrol / Diesel';
   const symptomLabel = findLabel(PRIMARY_SYMPTOMS, result.input.primarySymptom);
   const timingLabel = result.input.timing ? findLabel(TIMING_OPTIONS, result.input.timing) : 'Tidak dinyatakan';
@@ -285,11 +286,17 @@ export function buildWhatsAppReport(result) {
     .map((c, idx) => `${idx + 1}. ${c.title} (${c.percentage}%)`)
     .join('\n');
 
+  const costLines = (result.estimatedCosts || [])
+    .slice(0, 3)
+    .map((item) => `• ${item.label}: ${item.range}`);
+
   const lines = [
-    `Salam *${WORKSHOP.name}*, saya baru buat *Analisa Awal Aircond* melalui aplikasi.`,
+    `Salam *${WORKSHOP.name}*, saya baru buat *Analisa Pantas Aircond* melalui aplikasi.`,
     '',
-    `📋 *BUTIRAN KENDERAAN*`,
-    `• Kereta: ${carLabel} (${typeLabel})`,
+    `📋 *MAKLUMAT KENDERAAN & PELANGGAN*`,
+    `• Jenama & Model: ${carLabel}`,
+    `• Tahun: ${yearLabel}`,
+    `• Jenis: ${typeLabel}`,
   ];
 
   if (result.input.customerName) {
@@ -302,7 +309,7 @@ export function buildWhatsAppReport(result) {
 
   lines.push(
     '',
-    `🔎 *SIMPTOM UTAMA*`,
+    `🔎 *MASALAH / SIMPTOM*`,
     `• Masalah: ${symptomLabel}`,
     `• Bila berlaku: ${timingLabel}`,
     `• Rekod servis: ${historyLabel}`,
@@ -319,6 +326,10 @@ export function buildWhatsAppReport(result) {
     `• Tahap: *${result.urgency.badge}* — ${result.urgency.title}`,
     causesLines,
   );
+
+  if (costLines.length > 0) {
+    lines.push('', `💰 *ANGGARAN RUJUKAN AWAL*`, ...costLines);
+  }
 
   if (result.input.vehicleType === 'hybrid_ev') {
     lines.push('', `⚡ _Kenderaan Hybrid/EV — mohon sahkan jenis gas & minyak khas._`);
@@ -348,6 +359,7 @@ export function analyzeAircond(rawInput = {}) {
 
   const brand = String(rawInput.brand || '').trim();
   const model = String(rawInput.model || '').trim();
+  const year = String(rawInput.year || '').trim();
   const customerName = String(rawInput.customerName || '').trim();
   const customerPhone = String(rawInput.customerPhone || '').trim();
   const normalizedPhone = normalizeMalaysianPhone(customerPhone);
@@ -431,6 +443,7 @@ export function analyzeAircond(rawInput = {}) {
     vehicleType,
     brand,
     model,
+    year,
     customerName,
     customerPhone,
     notes,

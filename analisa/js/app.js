@@ -17,6 +17,7 @@ import {
   getCachedAnalisaStats,
   initAnalisaCounter,
   trackAnalisaCompleted,
+  saveAnalisaLead,
 } from './analytics.js';
 
 const STORAGE_HISTORY = 'amirtech_ac_history_v1';
@@ -44,6 +45,7 @@ function createEmptyForm() {
     vehicleType: 'petrol_diesel',
     brand: '',
     model: '',
+    year: '',
     customerName: '',
     customerPhone: '',
     notes: '',
@@ -521,9 +523,17 @@ function renderWizardHtml() {
         </div>
       </div>
 
-      <div class="field">
-        <label for="modelInput">Model & Tahun <span class="group-hint">(contoh: Myvi 1.5 2020)</span></label>
-        <input id="modelInput" type="text" class="input" placeholder="Contoh: Bezza 1.3 / City 2019" value="${escapeHtml(state.form.model)}" autocomplete="off" />
+      <div class="field-row">
+        <div class="field">
+          <label for="modelInput">Model Kereta *</label>
+          <input id="modelInput" type="text" class="input" placeholder="Contoh: Myvi 1.5 / City / X50" value="${escapeHtml(state.form.model)}" autocomplete="off" required />
+          <span id="modelError" class="field-error hidden"></span>
+        </div>
+        <div class="field">
+          <label for="yearInput">Tahun *</label>
+          <input id="yearInput" type="text" inputmode="numeric" maxlength="4" class="input" placeholder="Contoh: 2020" value="${escapeHtml(state.form.year)}" autocomplete="off" required />
+          <span id="yearError" class="field-error hidden"></span>
+        </div>
       </div>
 
       <div class="field">
@@ -543,10 +553,11 @@ function renderWizardHtml() {
       </div>
 
       <div class="wizard-footer">
-        <button id="submitAnalysisBtn" type="button" class="btn btn-primary">
-          <span>Lihat Keputusan Analisa</span>
-          ${iconSvg('arrowRight')}
+        <button id="submitAnalysisBtn" type="button" class="btn btn-whatsapp">
+          ${iconSvg('whatsapp')}
+          <span>Lihat Keputusan & Hantar WhatsApp →</span>
         </button>
+        <p class="submit-hint">Keputusan analisa beserta model, tahun & masalah kereta anda akan terus dibuka dalam WhatsApp AMIR TECH (${escapeHtml(WORKSHOP.phoneDisplay)}).</p>
       </div>
     `;
   }
@@ -650,6 +661,23 @@ function bindWizardEvents(container) {
     });
     container.querySelector('#modelInput')?.addEventListener('input', (e) => {
       state.form.model = e.target.value;
+      const errEl = container.querySelector('#modelError');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+      e.target.classList.remove('invalid');
+    });
+    container.querySelector('#yearInput')?.addEventListener('input', (e) => {
+      const digits = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
+      e.target.value = digits;
+      state.form.year = digits;
+      const errEl = container.querySelector('#yearError');
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+      e.target.classList.remove('invalid');
     });
     container.querySelector('#nameInput')?.addEventListener('input', (e) => {
       state.form.customerName = e.target.value;
@@ -667,6 +695,34 @@ function bindWizardEvents(container) {
       state.form.notes = e.target.value;
     });
     container.querySelector('#submitAnalysisBtn')?.addEventListener('click', () => {
+      let firstInvalid = null;
+
+      if (state.form.model.trim().length < 2) {
+        const modelInput = container.querySelector('#modelInput');
+        const errEl = container.querySelector('#modelError');
+        if (errEl) {
+          errEl.textContent = 'Sila masukkan model kereta (contoh: Myvi 1.5)';
+          errEl.classList.remove('hidden');
+        }
+        if (modelInput) {
+          modelInput.classList.add('invalid');
+          if (!firstInvalid) firstInvalid = modelInput;
+        }
+      }
+
+      if (!/^(19[7-9]\d|20[0-3]\d)$/.test(state.form.year.trim())) {
+        const yearInput = container.querySelector('#yearInput');
+        const errEl = container.querySelector('#yearError');
+        if (errEl) {
+          errEl.textContent = 'Masukkan tahun sah (contoh: 2020)';
+          errEl.classList.remove('hidden');
+        }
+        if (yearInput) {
+          yearInput.classList.add('invalid');
+          if (!firstInvalid) firstInvalid = yearInput;
+        }
+      }
+
       const normalized = normalizeMalaysianPhone(state.form.customerPhone);
       if (!normalized) {
         const phoneInput = container.querySelector('#phoneInput');
@@ -677,17 +733,30 @@ function bindWizardEvents(container) {
         }
         if (phoneInput) {
           phoneInput.classList.add('invalid');
-          phoneInput.focus();
+          if (!firstInvalid) firstInvalid = phoneInput;
         }
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
         return;
       }
+
       try {
         const result = analyzeAircond(state.form);
         state.currentResult = result;
         addHistoryItem(result);
         trackAnalisaCompleted(updateStatsDom);
+        saveAnalisaLead(result);
+        // Open WhatsApp synchronously inside click gesture so browsers allow it
+        try {
+          window.open(result.whatsappUrl, '_blank', 'noopener,noreferrer');
+        } catch {
+          // User can still tap the prominent WhatsApp CTA on the Result screen
+        }
         state.view = 'result';
         renderAnalisa();
+        showToast('Membuka WhatsApp dengan laporan lengkap…');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         showToast(err.message || 'Sila lengkapkan pilihan simptom.');
@@ -697,7 +766,8 @@ function bindWizardEvents(container) {
 }
 
 function renderResultHtml(result) {
-  const carTitle = [result.input.brand, result.input.model].filter(Boolean).join(' ').trim() || 'Kenderaan tidak dinyatakan';
+  const carBase = [result.input.brand, result.input.model].filter(Boolean).join(' ').trim() || 'Kenderaan tidak dinyatakan';
+  const carTitle = result.input.year ? `${carBase} (${result.input.year})` : carBase;
   const typeLabel = result.input.vehicleType === 'hybrid_ev' ? 'Hybrid / EV' : 'Petrol / Diesel';
 
   return `
@@ -713,6 +783,15 @@ function renderResultHtml(result) {
       <span class="urgency-badge">${escapeHtml(result.urgency.badge)}</span>
       <h2 class="urgency-title">${escapeHtml(result.urgency.title)}</h2>
       <p class="urgency-advice">${escapeHtml(result.urgency.advice)}</p>
+    </div>
+
+    <div class="wa-ready-card">
+      <strong>Laporan Lengkap Sedia Dihantar ke WhatsApp</strong>
+      <p>Tekan butang di bawah jika WhatsApp tidak dibuka secara automatik — semua butiran kereta (${escapeHtml(carTitle)}), masalah & keputusan analisa sudah diisikan.</p>
+      <a href="${escapeHtml(result.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        ${iconSvg('whatsapp')}
+        <span>Hantar Laporan ke WhatsApp (${escapeHtml(WORKSHOP.phoneDisplay)}) ↗</span>
+      </a>
     </div>
 
     ${
@@ -893,7 +972,8 @@ function renderSejarah() {
     </div>
     ${state.history
       .map((item) => {
-        const carTitle = [item.input.brand, item.input.model].filter(Boolean).join(' ').trim() || 'Kenderaan tidak dinyatakan';
+        const carBase = [item.input.brand, item.input.model].filter(Boolean).join(' ').trim() || 'Kenderaan tidak dinyatakan';
+        const carTitle = item.input.year ? `${carBase} (${item.input.year})` : carBase;
         const topCause = item.topCauses?.[0];
         return `
         <div class="history-card" role="button" tabindex="0" data-open-id="${escapeHtml(item.id)}">

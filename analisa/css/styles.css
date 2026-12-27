@@ -1908,6 +1908,56 @@ body {
   animation: ledDotFlash 0.85s ease-in-out infinite;
 }
 
+/* Model & Year 2-Column Row + WhatsApp Ready Card */
+.field-row {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 360px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.submit-hint {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.wa-ready-card {
+  margin-bottom: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid rgba(16, 185, 129, 0.58);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(0, 229, 195, 0.08));
+}
+
+.wa-ready-card strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #6ee7b7;
+  margin-bottom: 5px;
+}
+
+[data-theme="light"] .wa-ready-card strong {
+  color: #065f46;
+}
+
+.wa-ready-card p {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+  opacity: 0.92;
+}
+
 /* Print Friendly */
 @media print {
   .app-header,
