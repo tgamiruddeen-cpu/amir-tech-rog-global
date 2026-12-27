@@ -294,10 +294,13 @@ a {
   .brand-sub {
     font-size: 0.61rem;
   }
+  .header-actions {
+    gap: 6px;
+  }
   .status-pill {
-    padding: 4px 8px;
-    font-size: 0.6rem;
-    gap: 5px;
+    padding: 4px 7px;
+    font-size: 0.58rem;
+    gap: 4px;
   }
   .icon-btn {
     width: 34px;

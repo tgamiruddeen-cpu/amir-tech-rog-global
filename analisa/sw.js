@@ -1,10 +1,10 @@
-const CACHE_NAME = 'amirtech-ac-v4';
+const CACHE_NAME = 'amirtech-ac-v5';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css',
+  './css/styles.css?v=4',
   './js/data.js',
   './js/engine.js',
   './js/analytics.js',
