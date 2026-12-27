@@ -335,7 +335,7 @@ function renderWelcomeHtml() {
           <strong>Pasang Aplikasi di Telefon</strong>
           <span>Buka lebih pantas & boleh guna walaupun tiada internet</span>
         </div>
-        <button id="installPwaBtn" type="button" class="install-btn">Pasang</button>
+        <button id="installPwaBtn" type="button" class="install-btn install-led"><span class="led-dot" aria-hidden="true"></span><span>Pasang</span></button>
       </div>
     `
         : ''
@@ -964,7 +964,7 @@ function renderBengkel() {
   container.innerHTML = `
     <div class="card">
       <div class="workshop-hero">
-        <img src="./assets/icon.svg" alt="AMIR TECH ROG" class="workshop-logo" width="56" height="56" />
+        <img src="./assets/amir-tech-logo.jpg" alt="Logo AMIR TECH ROG GLOBAL" class="workshop-logo" width="64" height="64" />
         <div>
           <h2>${escapeHtml(WORKSHOP.name)}</h2>
           <div class="workshop-ssm">SSM: ${escapeHtml(WORKSHOP.ssm)}</div>
