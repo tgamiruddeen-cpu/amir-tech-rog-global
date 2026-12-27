@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a15" />
+  <meta name="description" content="Aplikasi analisa awal kerosakan aircond kereta oleh AMIR TECH ROG GLOBAL, Kota Bharu. Kenal pasti kemungkinan punca, tahap kecemasan & anggaran kos sebelum ke bengkel." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AMIR TECH AC" />
+  <title>AMIR TECH ROG — Analisa Kerosakan Aircond Kereta</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="Logo AMIR TECH" class="brand-logo" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">AMIR TECH · Analisa AC</span>
+          <span class="brand-sub">Kota Bharu · Aircond Specialist</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="workshopStatusPill" class="status-pill" data-status="closed" title="Status waktu operasi bengkel di Kota Bharu">
+          <span class="status-dot"></span>
+          <span id="workshopStatusShort">SEMAK...</span>
+        </div>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Tukar tema gelap / cerah" title="Tukar tema">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <!-- TAB 1: ANALISA -->
+      <section id="tab-analisa" class="tab-panel" aria-label="Analisa aircond">
+        <div id="analisaContainer"></div>
+      </section>
+
+      <!-- TAB 2: SEJARAH -->
+      <section id="tab-sejarah" class="tab-panel hidden" aria-label="Sejarah analisa">
+        <div id="sejarahContainer"></div>
+      </section>
+
+      <!-- TAB 3: BENGKEL -->
+      <section id="tab-bengkel" class="tab-panel hidden" aria-label="Maklumat bengkel dan harga">
+        <div id="bengkelContainer"></div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button type="button" class="nav-btn active" data-tab="analisa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"></path>
+        </svg>
+        <span>Analisa</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="sejarah">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M12 7v5l4 2"></path>
+        </svg>
+        <span>Sejarah</span>
+        <span id="historyBadge" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="bengkel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Bengkel</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="iosModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="iosModalTitle">
+    <div class="modal-card">
+      <h3 id="iosModalTitle">Pasang di Skrin Utama iPhone / iPad</h3>
+      <p>Supaya mudah dibuka semula bila aircond bermasalah, ikut 3 langkah mudah dalam Safari:</p>
+      <ol class="ios-steps">
+        <li>Tekan butang <strong>Share</strong> (kotak dengan anak panah ke atas) di bahagian bawah Safari.</li>
+        <li>Skrol ke bawah dan pilih <strong>Add to Home Screen</strong>.</li>
+        <li>Tekan <strong>Add</strong> di penjuru atas kanan. Ikon AMIR TECH AC akan muncul di skrin anda.</li>
+      </ol>
+      <button id="closeIosModal" type="button" class="btn btn-primary btn-sm">Faham, Tutup</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

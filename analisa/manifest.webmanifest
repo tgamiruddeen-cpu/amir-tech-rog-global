@@ -1,0 +1,33 @@
+{
+  "name": "AMIR TECH ROG — Analisa Aircond Kereta",
+  "short_name": "AMIR TECH AC",
+  "description": "Semak kemungkinan punca kerosakan aircond kereta dalam 4 langkah mudah sebelum ke bengkel AMIR TECH ROG GLOBAL, Kota Bharu.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#050a15",
+  "background_color": "#050a15",
+  "lang": "ms",
+  "categories": ["auto", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
