@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050a15" />
+  <title>Poster Promosi — AMIR TECH ROG Analisa Aircond</title>
+  <link rel="icon" type="image/jpeg" href="./assets/amir-tech-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040914;
+      --bg-deep: #02060d;
+      --panel: rgba(10, 22, 42, 0.88);
+      --gold: #f7c954;
+      --gold-bright: #ffe28a;
+      --gold-deep: #c78b10;
+      --aurora: #00e5c3;
+      --cyan: #22d3ee;
+      --sky: #38bdf8;
+      --ink: #f6fbff;
+      --muted: #b5cbe0;
+      --font-sans: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #02060d;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 11, 24, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(247, 201, 84, 0.25);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(12, 26, 50, 0.9);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.18s ease, border-color 0.18s ease;
+    }
+
+    .tb-btn:hover {
+      border-color: var(--aurora);
+    }
+
+    .tb-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tb-btn.primary {
+      background: linear-gradient(120deg, var(--gold-bright), var(--gold), var(--aurora));
+      color: #04121f;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 20px -8px rgba(0, 229, 195, 0.6);
+    }
+
+    .tb-btn.active {
+      border-color: var(--gold);
+      background: rgba(247, 201, 84, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .format-group {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(6, 14, 28, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .format-group .tb-btn {
+      min-height: 34px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      border-color: transparent;
+      background: transparent;
+    }
+
+    /* Stage */
+    .stage {
+      padding: 24px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 560px;
+    }
+
+    /* Poster Surface */
+    .poster-wrap {
+      width: 100%;
+      max-width: 680px;
+      transition: max-width 0.2s ease;
+    }
+
+    .poster-wrap.is-a4 {
+      max-width: 660px;
+    }
+
+    .poster {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4.5% 5.2% 4%;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -4%, rgba(247, 201, 84, 0.22), transparent 62%),
+        radial-gradient(ellipse 75% 46% at 88% 58%, rgba(0, 229, 195, 0.19), transparent 62%),
+        radial-gradient(ellipse 68% 42% at 10% 72%, rgba(56, 189, 248, 0.15), transparent 62%),
+        linear-gradient(165deg, #061124 0%, #050d1c 50%, #030812 100%);
+      border: 2px solid rgba(247, 201, 84, 0.62);
+      box-shadow:
+        0 30px 90px -20px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(0, 229, 195, 0.22) inset;
+    }
+
+    .poster-wrap.is-a4 .poster {
+      aspect-ratio: 210 / 297;
+      padding: 4.6% 5.4% 4.2%;
+    }
+
+    /* Subtle honeycomb overlay echoing AMIR TECH logo */
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image:
+        linear-gradient(30deg, #f7c954 12%, transparent 12.5%, transparent 87%, #f7c954 87.5%, #f7c954),
+        linear-gradient(150deg, #f7c954 12%, transparent 12.5%, transparent 87%, #f7c954 87.5%, #f7c954),
+        linear-gradient(30deg, #f7c954 12%, transparent 12.5%, transparent 87%, #f7c954 87.5%, #f7c954),
+        linear-gradient(150deg, #f7c954 12%, transparent 12.5%, transparent 87%, #f7c954 87.5%, #f7c954);
+      background-size: 40px 70px;
+      background-position: 0 0, 0 0, 20px 35px, 20px 35px;
+    }
+
+    /* Inner gold frame border */
+    .poster-frame {
+      position: absolute;
+      inset: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(247, 201, 84, 0.28);
+      pointer-events: none;
+    }
+
+    .poster > *:not(.poster-frame) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Poster Header */
+    .p-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(247, 201, 84, 0.32);
+    }
+
+    .p-logo {
+      width: clamp(68px, 14vw, 96px);
+      height: clamp(68px, 14vw, 96px);
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      background: #050a15;
+      box-shadow: 0 10px 28px rgba(247, 201, 84, 0.28);
+      flex-shrink: 0;
+    }
+
+    .p-brand-info {
+      min-width: 0;
+    }
+
+    .p-brand-name {
+      margin: 0;
+      font-size: clamp(1.1rem, 3.2vw, 1.62rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      background: linear-gradient(95deg, #fff6d1, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.15;
+    }
+
+    .p-brand-sub {
+      margin: 4px 0 3px;
+      font-size: clamp(0.68rem, 1.8vw, 0.88rem);
+      font-weight: 800;
+      color: var(--aurora);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .p-ssm {
+      font-family: var(--font-mono);
+      font-size: clamp(0.6rem, 1.45vw, 0.72rem);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Poster Hero */
+    .p-hero {
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .p-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.58rem, 1.5vw, 0.74rem);
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: var(--gold-bright);
+      background: rgba(247, 201, 84, 0.14);
+      border: 1px solid rgba(247, 201, 84, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .p-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.38rem, 4.4vw, 2.28rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .p-subtitle {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.7vw, 1.38rem);
+      font-weight: 800;
+      line-height: 1.24;
+      background: linear-gradient(92deg, var(--aurora), var(--sky), var(--gold-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 3 Visual Step Cards */
+    .p-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .p-step {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 229, 195, 0.36);
+      background: rgba(9, 24, 46, 0.86);
+      text-align: center;
+    }
+
+    .p-step-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 1.45vw, 0.76rem);
+      font-weight: 800;
+      color: #031522;
+      background: linear-gradient(120deg, var(--aurora), var(--sky));
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .p-step-title {
+      display: block;
+      font-size: clamp(0.68rem, 1.75vw, 0.88rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #f4faff;
+    }
+
+    /* Pure-White High-Contrast QR Card */
+    .p-qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0;
+    }
+
+    .p-qr-ribbon {
+      padding: 5px 18px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(120deg, var(--gold-bright), var(--gold));
+      color: #0b1628;
+      font-family: var(--font-mono);
+      font-size: clamp(0.62rem, 1.6vw, 0.8rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 -4px 16px rgba(247, 201, 84, 0.25);
+    }
+
+    .p-qr-card {
+      background: #ffffff;
+      padding: 14px 16px 12px;
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      box-shadow:
+        0 18px 46px -14px rgba(0, 229, 195, 0.55),
+        0 0 0 4px rgba(247, 201, 84, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 290px;
+      width: 100%;
+    }
+
+    .poster-wrap.is-a4 .p-qr-card {
+      max-width: 330px;
+      padding: 16px 18px 14px;
+    }
+
+    .p-qr-box {
+      width: clamp(148px, 34vw, 210px);
+      height: clamp(148px, 34vw, 210px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .poster-wrap.is-a4 .p-qr-box {
+      width: clamp(172px, 38vw, 248px);
+      height: clamp(172px, 38vw, 248px);
+    }
+
+    .p-qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .p-url {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.76rem, 2.05vw, 1.02rem);
+      font-weight: 800;
+      color: #06182c;
+      letter-spacing: -0.01em;
+    }
+
+    .p-install-note {
+      margin-top: 3px;
+      font-size: clamp(0.6rem, 1.45vw, 0.72rem);
+      font-weight: 700;
+      color: #047857;
+      text-align: center;
+    }
+
+    /* Footer */
+    .p-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(247, 201, 84, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .p-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 18px;
+    }
+
+    .p-wa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #10b981, #059669);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: clamp(0.72rem, 2vw, 0.96rem);
+      font-weight: 800;
+    }
+
+    .p-hours {
+      font-size: clamp(0.62rem, 1.55vw, 0.78rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .p-address {
+      font-size: clamp(0.6rem, 1.5vw, 0.76rem);
+      color: #d6e6f5;
+      line-height: 1.35;
+    }
+
+    .p-tagline {
+      font-size: clamp(0.6rem, 1.5vw, 0.76rem);
+      font-style: italic;
+      color: var(--aurora);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 99;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0c1a32;
+      color: #f1f7fd;
+      border: 1.5px solid var(--aurora);
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Full-bleed A4 print */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        padding: 0;
+        background: #030812 !important;
+      }
+      .toolbar, .stage-hint, .toast {
+        display: none !important;
+      }
+      .stage {
+        padding: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        display: block;
+      }
+      .poster-wrap, .poster-wrap.is-a4 {
+        max-width: none !important;
+        width: 210mm !important;
+        height: 297mm !important;
+      }
+      .poster, .poster-wrap.is-a4 .poster {
+        width: 210mm !important;
+        height: 297mm !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 13mm 13mm 11mm !important;
+      }
+      .poster-frame {
+        inset: 6mm;
+      }
+      .p-logo {
+        width: 29mm;
+        height: 29mm;
+      }
+      .p-brand-name { font-size: 23pt; }
+      .p-brand-sub { font-size: 11.5pt; }
+      .p-ssm { font-size: 9.5pt; }
+      .p-eyebrow { font-size: 10pt; padding: 2mm 6mm; }
+      .p-title { font-size: 31pt; }
+      .p-subtitle { font-size: 18pt; }
+      .p-step { padding: 4.5mm 3mm; }
+      .p-step-num { font-size: 9.5pt; }
+      .p-step-title { font-size: 11pt; }
+      .p-qr-ribbon { font-size: 11pt; padding: 2mm 7mm; }
+      .p-qr-card, .poster-wrap.is-a4 .p-qr-card {
+        max-width: 105mm;
+        padding: 6mm 6mm 5mm;
+      }
+      .p-qr-box, .poster-wrap.is-a4 .p-qr-box {
+        width: 82mm;
+        height: 82mm;
+      }
+      .p-url { font-size: 13pt; margin-top: 3mm; }
+      .p-install-note { font-size: 9.5pt; }
+      .p-wa-pill { font-size: 13pt; padding: 2.5mm 6mm; }
+      .p-hours { font-size: 10.5pt; }
+      .p-address { font-size: 10pt; }
+      .p-tagline { font-size: 10.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="tb-btn" href="./">← Aplikasi Analisa</a>
+      <div class="format-group" role="group" aria-label="Pilih format poster">
+        <button id="fmt45" type="button" class="tb-btn active">WhatsApp / Sosial (4:5)</button>
+        <button id="fmtA4" type="button" class="tb-btn">Cetak Kaunter (A4)</button>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <button id="downloadPngBtn" type="button" class="tb-btn primary">⬇ Muat Turun PNG (HD)</button>
+      <button id="printBtn" type="button" class="tb-btn">🖨 Cetak Poster (A4)</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <div id="posterWrap" class="poster-wrap">
+      <article class="poster" id="posterCard" aria-label="Poster Promosi Aplikasi Analisa Pantas AMIR TECH ROG GLOBAL">
+        <div class="poster-frame" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <header class="p-header">
+          <img src="./assets/amir-tech-logo.jpg" alt="Logo AMIR TECH ROG GLOBAL" class="p-logo" width="96" height="96" />
+          <div class="p-brand-info">
+            <h1 class="p-brand-name">AMIR TECH ROG GLOBAL</h1>
+            <p class="p-brand-sub">Pakar Aircond Kereta · Kota Bharu, Kelantan</p>
+            <div class="p-ssm">SSM: 202403182465 (KT0572654-K)</div>
+          </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="p-hero">
+          <div class="p-eyebrow">✦ APLIKASI ANALISA PANTAS · PERCUMA · 45 SAAT ✦</div>
+          <h2 class="p-title">Aircond Kereta<br />Kurang Sejuk?</h2>
+          <p class="p-subtitle">Semak Punca &amp; Anggaran Kos Sebelum ke Bengkel!</p>
+        </section>
+
+        <!-- 3 Steps -->
+        <section class="p-steps" aria-label="3 langkah mudah">
+          <div class="p-step">
+            <span class="p-step-num">01</span>
+            <span class="p-step-title">Jawab 4 Soalan Mudah</span>
+          </div>
+          <div class="p-step">
+            <span class="p-step-num">02</span>
+            <span class="p-step-title">Tahu Punca &amp; Anggaran Kos</span>
+          </div>
+          <div class="p-step">
+            <span class="p-step-num">03</span>
+            <span class="p-step-title">Terus Hantar ke WhatsApp</span>
+          </div>
+        </section>
+
+        <!-- QR Code Card -->
+        <section class="p-qr-section">
+          <div class="p-qr-ribbon">Imbas Kod QR Di Sini</div>
+          <div class="p-qr-card">
+            <div id="qrBox" class="p-qr-box" aria-label="Kod QR ke https://amirtechrog.my/analisa/"></div>
+            <div class="p-url">amirtechrog.my/analisa</div>
+            <div class="p-install-note">Boleh dipasang terus di telefon (Android &amp; iOS)</div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="p-footer">
+          <div class="p-contact-row">
+            <span class="p-wa-pill">WhatsApp: 013-313 3519</span>
+            <span class="p-hours">Ahad – Khamis · 10:00 pg – 6:00 ptg (Rehat 1–2 ptg)</span>
+          </div>
+          <div class="p-address">Lot 257, Kg. Hutan Banggol, Jalan Pantai Cahaya Bulan, 15350 Kota Bharu, Kelantan · Jumaat &amp; Sabtu Tutup</div>
+          <div class="p-tagline">"Fokus pada punca — bukan sekadar tambah gas tanpa pemeriksaan."</div>
+        </footer>
+      </article>
+    </div>
+
+    <p class="stage-hint">Kod QR di atas boleh terus diimbas menggunakan kamera telefon pelanggan untuk membuka <strong>https://amirtechrog.my/analisa/</strong>. Gunakan butang <strong>Muat Turun PNG (HD)</strong> untuk kongsi di WhatsApp/Facebook/TikTok atau <strong>Cetak Poster (A4)</strong> untuk ditampal di kaunter bengkel.</p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { encodeQrMatrix, renderQrSvg } from './js/qr.js';
+
+    const TARGET_URL = 'https://amirtechrog.my/analisa/';
+    const LOGO_URL = './assets/amir-tech-logo.jpg';
+
+    let currentFormat = '4x5'; // '4x5' | 'a4'
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // Render crisp live SVG QR code
+    const qrBox = document.getElementById('qrBox');
+    qrBox.innerHTML = renderQrSvg(TARGET_URL, {
+      pixelSize: 280,
+      quietZone: 4,
+      fg: '#000000',
+      bg: '#ffffff',
+    });
+
+    // Format toggle
+    const posterWrap = document.getElementById('posterWrap');
+    const fmt45 = document.getElementById('fmt45');
+    const fmtA4 = document.getElementById('fmtA4');
+
+    function setFormat(fmt) {
+      currentFormat = fmt;
+      posterWrap.classList.toggle('is-a4', fmt === 'a4');
+      fmt45.classList.toggle('active', fmt === '4x5');
+      fmtA4.classList.toggle('active', fmt === 'a4');
+    }
+
+    fmt45.addEventListener('click', () => setFormat('4x5'));
+    fmtA4.addEventListener('click', () => setFormat('a4'));
+
+    // Print A4
+    document.getElementById('printBtn').addEventListener('click', () => {
+      setFormat('a4');
+      setTimeout(() => window.print(), 100);
+    });
+
+    // Rounded rect helper for Canvas
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function loadLogoImage() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = LOGO_URL;
+      });
+    }
+
+    async function downloadPosterPng() {
+      const btn = document.getElementById('downloadPngBtn');
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Menjana PNG HD...';
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const logoImg = await loadLogoImage();
+        const isA4 = currentFormat === 'a4';
+        const W = isA4 ? 1240 : 1080;
+        const H = isA4 ? 1754 : 1350;
+        const scale = isA4 ? 1.15 : 1.0;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, W * 0.3, H);
+        bgGrad.addColorStop(0, '#061124');
+        bgGrad.addColorStop(0.5, '#050d1c');
+        bgGrad.addColorStop(1, '#030812');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Radial aurora & gold glows
+        const glow1 = ctx.createRadialGradient(W * 0.5, -H * 0.04, 20, W * 0.5, 0, W * 0.65);
+        glow1.addColorStop(0, 'rgba(247, 201, 84, 0.25)');
+        glow1.addColorStop(1, 'rgba(247, 201, 84, 0)');
+        ctx.fillStyle = glow1;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow2 = ctx.createRadialGradient(W * 0.88, H * 0.58, 20, W * 0.88, H * 0.58, W * 0.58);
+        glow2.addColorStop(0, 'rgba(0, 229, 195, 0.22)');
+        glow2.addColorStop(1, 'rgba(0, 229, 195, 0)');
+        ctx.fillStyle = glow2;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow3 = ctx.createRadialGradient(W * 0.1, H * 0.72, 20, W * 0.1, H * 0.72, W * 0.52);
+        glow3.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+        glow3.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = glow3;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle gold hex grid pattern
+        ctx.save();
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.065)';
+        ctx.lineWidth = 1.5;
+        const hr = 28;
+        const dx = hr * 1.5;
+        const dy = hr * Math.sqrt(3);
+        for (let col = -1; col < W / dx + 2; col++) {
+          for (let row = -1; row < H / dy + 2; row++) {
+            const cx = col * dx;
+            const cy = row * dy + (col % 2 ? dy / 2 : 0);
+            ctx.beginPath();
+            for (let i = 0; i < 6; i++) {
+              const a = (Math.PI / 3) * i;
+              const px = cx + Math.cos(a) * hr;
+              const py = cy + Math.sin(a) * hr;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Outer & inner gold frames
+        roundRect(ctx, 20, 20, W - 40, H - 40, 32);
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.65)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        roundRect(ctx, 34, 34, W - 68, H - 68, 24);
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const padX = Math.round(W * 0.065);
+        let y = isA4 ? 90 : 72;
+
+        // Header: logo + brand info
+        const logoSize = isA4 ? 170 : 148;
+        if (logoImg) {
+          ctx.save();
+          roundRect(ctx, padX, y, logoSize, logoSize, 26);
+          ctx.clip();
+          ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+          ctx.restore();
+        } else {
+          roundRect(ctx, padX, y, logoSize, logoSize, 26);
+          ctx.fillStyle = '#07162d';
+          ctx.fill();
+        }
+        roundRect(ctx, padX, y, logoSize, logoSize, 26);
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        const tx = padX + logoSize + 28;
+        const nameGrad = ctx.createLinearGradient(tx, y, W - padX, y + 60);
+        nameGrad.addColorStop(0, '#fff6d1');
+        nameGrad.addColorStop(0.5, '#ffe28a');
+        nameGrad.addColorStop(1, '#f7c954');
+        ctx.fillStyle = nameGrad;
+        ctx.font = `900 ${Math.round(44 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('AMIR TECH ROG GLOBAL', tx, y + (isA4 ? 22 : 14));
+
+        ctx.fillStyle = '#00e5c3';
+        ctx.font = `800 ${Math.round(21 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('PAKAR AIRCOND KERETA · KOTA BHARU, KELANTAN', tx, y + (isA4 ? 82 : 70));
+
+        ctx.fillStyle = '#b5cbe0';
+        ctx.font = `600 ${Math.round(18 * scale)}px "JetBrains Mono", Consolas, monospace`;
+        ctx.fillText('SSM: 202403182465 (KT0572654-K)', tx, y + (isA4 ? 120 : 106));
+
+        y += logoSize + (isA4 ? 32 : 24);
+
+        // Header divider
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(W - padX, y);
+        ctx.stroke();
+
+        y += isA4 ? 46 : 32;
+
+        // Eyebrow badge
+        ctx.textAlign = 'center';
+        const eyebrowText = '✦ APLIKASI ANALISA PANTAS · PERCUMA · 45 SAAT ✦';
+        ctx.font = `800 ${Math.round(19 * scale)}px "JetBrains Mono", Consolas, monospace`;
+        const ew = ctx.measureText(eyebrowText).width + 48;
+        const eh = Math.round(42 * scale);
+        roundRect(ctx, (W - ew) / 2, y, ew, eh, eh / 2);
+        ctx.fillStyle = 'rgba(247, 201, 84, 0.14)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.58)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#ffe28a';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(eyebrowText, W / 2, y + eh / 2 + 1);
+
+        y += eh + (isA4 ? 36 : 26);
+
+        // Main Headline
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `900 ${Math.round(62 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('AIRCOND KERETA', W / 2, y);
+        y += Math.round(68 * scale);
+        ctx.fillText('KURANG SEJUK?', W / 2, y);
+        y += Math.round(78 * scale);
+
+        // Gradient Subtitle
+        const subGrad = ctx.createLinearGradient(padX, y, W - padX, y);
+        subGrad.addColorStop(0, '#00e5c3');
+        subGrad.addColorStop(0.5, '#38bdf8');
+        subGrad.addColorStop(1, '#ffe28a');
+        ctx.fillStyle = subGrad;
+        ctx.font = `800 ${Math.round(31 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('Semak Punca & Anggaran Kos Sebelum ke Bengkel!', W / 2, y);
+
+        y += isA4 ? 72 : 56;
+
+        // 3 Step Cards
+        const steps = [
+          ['01', 'Jawab 4 Soalan', 'Mudah'],
+          ['02', 'Tahu Punca &', 'Anggaran Kos'],
+          ['03', 'Terus Hantar', 'ke WhatsApp'],
+        ];
+        const gap = 18;
+        const cardW = (W - padX * 2 - gap * 2) / 3;
+        const cardH = isA4 ? 136 : 114;
+
+        steps.forEach(([num, l1, l2], idx) => {
+          const cx = padX + idx * (cardW + gap);
+          roundRect(ctx, cx, y, cardW, cardH, 20);
+          ctx.fillStyle = 'rgba(9, 24, 46, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0, 229, 195, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Number badge
+          const bw = 54;
+          const bh = 28;
+          roundRect(ctx, cx + (cardW - bw) / 2, y + 16, bw, bh, 14);
+          const bgN = ctx.createLinearGradient(cx, y, cx + cardW, y);
+          bgN.addColorStop(0, '#00e5c3');
+          bgN.addColorStop(1, '#38bdf8');
+          ctx.fillStyle = bgN;
+          ctx.fill();
+
+          ctx.fillStyle = '#031522';
+          ctx.font = `800 ${Math.round(16 * scale)}px "JetBrains Mono", Consolas, monospace`;
+          ctx.textBaseline = 'middle';
+          ctx.fillText(num, cx + cardW / 2, y + 16 + bh / 2 + 1);
+
+          ctx.fillStyle = '#f4faff';
+          ctx.textBaseline = 'top';
+          ctx.font = `800 ${Math.round(21 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+          ctx.fillText(l1, cx + cardW / 2, y + (isA4 ? 58 : 52));
+          ctx.fillText(l2, cx + cardW / 2, y + (isA4 ? 86 : 77));
+        });
+
+        y += cardH + (isA4 ? 54 : 38);
+
+        // QR Ribbon
+        const ribW = Math.round(350 * scale);
+        const ribH = Math.round(44 * scale);
+        roundRect(ctx, (W - ribW) / 2, y, ribW, ribH + 14, 22);
+        const ribGrad = ctx.createLinearGradient((W - ribW) / 2, y, (W + ribW) / 2, y);
+        ribGrad.addColorStop(0, '#ffe28a');
+        ribGrad.addColorStop(1, '#f7c954');
+        ctx.fillStyle = ribGrad;
+        ctx.fill();
+        ctx.fillStyle = '#0b1628';
+        ctx.font = `800 ${Math.round(21 * scale)}px "JetBrains Mono", Consolas, monospace`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText('IMBAS KOD QR DI SINI', W / 2, y + ribH / 2 + 1);
+
+        y += ribH;
+
+        // Pure-white QR card
+        const qr = encodeQrMatrix(TARGET_URL);
+        const quiet = 4;
+        const fullMods = qr.size + quiet * 2;
+        const qrPixels = isA4 ? 460 : 368;
+        const modSize = Math.floor(qrPixels / fullMods);
+        const drawQrSize = modSize * fullMods;
+        const qrCardW = drawQrSize + 68;
+        const qrCardH = drawQrSize + (isA4 ? 112 : 98);
+        const qx = (W - qrCardW) / 2;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 229, 195, 0.52)';
+        ctx.shadowBlur = 42;
+        roundRect(ctx, qx, y, qrCardW, qrCardH, 28);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.restore();
+
+        roundRect(ctx, qx, y, qrCardW, qrCardH, 28);
+        ctx.strokeStyle = '#f7c954';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+
+        // Draw crisp integer-aligned QR modules
+        const qrOriginX = Math.round((W - drawQrSize) / 2);
+        const qrOriginY = Math.round(y + 24);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(qrOriginX, qrOriginY, drawQrSize, drawQrSize);
+        ctx.fillStyle = '#000000';
+        for (let r = 0; r < qr.size; r++) {
+          for (let c = 0; c < qr.size; c++) {
+            if (qr.matrix[r][c] === 1) {
+              ctx.fillRect(
+                qrOriginX + (c + quiet) * modSize,
+                qrOriginY + (r + quiet) * modSize,
+                modSize,
+                modSize
+              );
+            }
+          }
+        }
+
+        // URL & Install note inside QR card
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#06182c';
+        ctx.font = `800 ${Math.round(25 * scale)}px "JetBrains Mono", Consolas, monospace`;
+        ctx.fillText('amirtechrog.my/analisa', W / 2, qrOriginY + drawQrSize + 10);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = `700 ${Math.round(16.5 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('Boleh dipasang terus di telefon (Android & iOS)', W / 2, qrOriginY + drawQrSize + (isA4 ? 46 : 42));
+
+        // Footer bar pinned near bottom
+        const footTop = H - (isA4 ? 265 : 225);
+        ctx.strokeStyle = 'rgba(247, 201, 84, 0.36)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX, footTop);
+        ctx.lineTo(W - padX, footTop);
+        ctx.stroke();
+
+        // WhatsApp pill
+        const waText = 'WhatsApp: 013-313 3519';
+        ctx.font = `800 ${Math.round(24 * scale)}px "JetBrains Mono", Consolas, monospace`;
+        const waW = ctx.measureText(waText).width + 52;
+        const waH = Math.round(50 * scale);
+        roundRect(ctx, (W - waW) / 2, footTop + 22, waW, waH, waH / 2);
+        const waGrad = ctx.createLinearGradient((W - waW) / 2, footTop, (W + waW) / 2, footTop);
+        waGrad.addColorStop(0, '#10b981');
+        waGrad.addColorStop(1, '#059669');
+        ctx.fillStyle = waGrad;
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(waText, W / 2, footTop + 22 + waH / 2 + 1);
+
+        let fy = footTop + 22 + waH + 20;
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#ffe28a';
+        ctx.font = `700 ${Math.round(19 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('Ahad – Khamis · 10:00 pagi – 6:00 petang (Rehat 1–2 ptg) · Jumaat & Sabtu Tutup', W / 2, fy);
+
+        fy += Math.round(32 * scale);
+        ctx.fillStyle = '#d6e6f5';
+        ctx.font = `600 ${Math.round(18 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('Lot 257, Kampung Hutan Banggol, Jalan Pantai Cahaya Bulan, 15350 Kota Bharu, Kelantan', W / 2, fy);
+
+        fy += Math.round(32 * scale);
+        ctx.fillStyle = '#00e5c3';
+        ctx.font = `italic 700 ${Math.round(18 * scale)}px "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif`;
+        ctx.fillText('"Fokus pada punca — bukan sekadar tambah gas tanpa pemeriksaan."', W / 2, fy);
+
+        // Trigger download
+        const link = document.createElement('a');
+        link.download = isA4 ? 'poster-amirtech-analisa-a4.png' : 'poster-amirtech-analisa-4x5.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(`Poster HD (${link.download}) berjaya dimuat turun!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menjana PNG. Cuba guna butang Cetak Poster (A4).');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    }
+
+    document.getElementById('downloadPngBtn').addEventListener('click', downloadPosterPng);
+  </script>
+</body>
+</html>
