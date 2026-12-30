@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#050a15" />
+  <title>Panel Update Video Kerja — AMIR TECH ROG GLOBAL</title>
+  <link rel="icon" type="image/jpeg" href="./assets/amir-tech-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin-video.css?v=1" />
+</head>
+<body>
+  <!-- SKRIN KUNCI KATA LALUAN -->
+  <main id="lockGate" class="lock-gate">
+    <section class="lock-card" aria-labelledby="lockTitle">
+      <img src="./assets/amir-tech-logo.jpg" alt="Logo AMIR TECH ROG GLOBAL" class="lock-logo" />
+      <span class="kicker">AMIR TECH ROG GLOBAL</span>
+      <h1 id="lockTitle">Panel Update Video Kerja</h1>
+      <p class="lock-desc">Masukkan kata laluan admin untuk memuat naik video baharu, tampal pautan TikTok / YouTube, atau mengurus senarai video bengkel.</p>
+
+      <form id="lockForm" class="lock-form">
+        <label for="lockPassword" class="sr-only">Kata laluan</label>
+        <input
+          id="lockPassword"
+          type="password"
+          placeholder="Masukkan kata laluan"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" class="btn btn-gold btn-block">Masuk Panel Video</button>
+      </form>
+
+      <p id="lockError" class="lock-error" role="status" aria-live="polite"></p>
+      <a href="./index.html#galeri" class="back-home">← Kembali ke Laman Utama</a>
+    </section>
+  </main>
+
+  <!-- ANTARAMUKA UTAMA PANEL ADMIN VIDEO -->
+  <div id="adminApp" class="admin-app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-mini">
+          <img src="./assets/amir-tech-logo.jpg" alt="AMIR TECH" class="brand-mini-logo" />
+          <div>
+            <strong>Panel Video Kerja</strong>
+            <span>AMIR TECH ROG GLOBAL</span>
+          </div>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Tindakan pantas">
+          <button type="button" id="topPreviewBtn" class="btn btn-ghost btn-sm">Pratonton</button>
+          <a href="./index.html#galeri" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Lihat Website ↗</a>
+          <button type="button" id="logoutBtn" class="btn btn-danger-soft btn-sm">Log Keluar</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Status Sambungan GitHub -->
+      <div id="githubStatusBanner" class="status-banner is-warning" role="status">
+        <div class="status-banner-text">
+          <strong id="githubStatusTitle">Token GitHub belum disambungkan</strong>
+          <p id="githubStatusDesc">Sambungkan Token GitHub sekali sahaja untuk aktifkan muat naik 1-klik terus dari telefon atau komputer.</p>
+        </div>
+        <button type="button" id="openSettingsShortcut" class="btn btn-gold btn-sm">Buka Tetapan</button>
+      </div>
+
+      <!-- Notifikasi Kejayaan / Ralat Global -->
+      <div id="alertBox" class="alert-box" hidden role="alert"></div>
+
+      <!-- Bar Navigasi Tab -->
+      <div class="tabs" role="tablist" aria-label="Menu Panel Video">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="add">
+          ➕ Tambah Video
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="manage">
+          🎬 Urus Video Sedia Ada <span id="videoCountBadge" class="tab-count">10</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
+          ⚙️ Tetapan &amp; Sambungan GitHub
+        </button>
+      </div>
+
+      <!-- TAB 1: TAMBAH VIDEO -->
+      <section id="panel-add" class="tab-panel" role="tabpanel">
+        <div class="mode-switch" role="group" aria-label="Pilih sumber video">
+          <button type="button" class="mode-btn is-active" data-mode="upload">
+            <span class="mode-icon">📤</span>
+            <strong>Muat Naik Fail Video</strong>
+            <small>.mp4 / .webm / .mov (maks 24 MB)</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="link">
+            <span class="mode-icon">🔗</span>
+            <strong>Tampal Pautan TikTok / YouTube</strong>
+            <small>TikTok, YouTube Shorts, Google Drive (tiada had saiz)</small>
+          </button>
+        </div>
+
+        <form id="addVideoForm" class="card form-card">
+          <!-- Sub-mod Upload Fail -->
+          <div id="addUploadBox" class="source-box">
+            <label for="videoFileInput" class="dropzone" id="dropzone">
+              <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden />
+              <span class="dropzone-icon">🎥</span>
+              <strong id="dropzoneTitle">Tekan untuk pilih video dari telefon / komputer</strong>
+              <small id="dropzoneMeta">Sokong fail .mp4, .webm, .mov · Saiz disyorkan bawah 24 MB</small>
+            </label>
+            <p id="fileWarning" class="inline-warning" hidden></p>
+            <div id="uploadPreviewWrap" class="preview-box" hidden>
+              <video id="uploadPreviewVideo" controls playsinline preload="metadata"></video>
+              <button type="button" id="clearFileBtn" class="btn btn-ghost btn-sm">Tukar Fail Lain</button>
+            </div>
+          </div>
+
+          <!-- Sub-mod Tampal Pautan -->
+          <div id="addLinkBox" class="source-box" hidden>
+            <div class="field">
+              <label for="videoUrlInput">Pautan Video (TikTok / YouTube / Google Drive / URL .mp4)</label>
+              <input
+                id="videoUrlInput"
+                type="url"
+                placeholder="Contoh: https://www.youtube.com/shorts/... atau https://www.tiktok.com/@.../video/..."
+                autocomplete="off"
+              />
+              <div id="detectedBadge" class="detected-badge" hidden></div>
+            </div>
+            <div id="linkPreviewWrap" class="preview-box" hidden></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="newVideoTitle">Tajuk Video <span class="req">*</span></label>
+              <input id="newVideoTitle" type="text" maxlength="100" placeholder="Contoh: Tukar Compressor Myvi 1.5" required />
+            </div>
+
+            <div class="field">
+              <label for="newVideoBadge">Label Kecil</label>
+              <input id="newVideoBadge" type="text" maxlength="40" value="VIDEO KERJA" placeholder="VIDEO KERJA" />
+            </div>
+
+            <div class="field field-full">
+              <label for="newVideoDesc">Penerangan Ringkas</label>
+              <textarea id="newVideoDesc" rows="2" maxlength="260" placeholder="Contoh: Pemeriksaan kebocoran, flushing sistem & bacaan tekanan akhir."></textarea>
+            </div>
+          </div>
+
+          <div class="field checkbox-row">
+            <input type="checkbox" id="newVideoOnTop" checked />
+            <label for="newVideoOnTop">Letakkan video baharu di bahagian paling atas galeri</label>
+          </div>
+
+          <div id="uploadProgressWrap" class="progress-wrap" hidden>
+            <div class="progress-bar"><div id="uploadProgressFill" class="progress-fill"></div></div>
+            <p id="uploadProgressText" class="progress-text">Menyediakan fail...</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="publishNewBtn" class="btn btn-gold btn-lg">
+              🚀 Muat Naik &amp; Terbitkan Terus
+            </button>
+          </div>
+          <p class="form-tip">Tip: Video bersaiz lebih 24 MB lebih laju jika dimuat naik ke <strong>YouTube Shorts</strong> atau <strong>TikTok</strong> dahulu, kemudian tampal pautannya di tab <em>Tampal Pautan</em>.</p>
+        </form>
+      </section>
+
+      <!-- TAB 2: URUS VIDEO SEDIA ADA -->
+      <section id="panel-manage" class="tab-panel" role="tabpanel" hidden>
+        <div class="toolbar">
+          <button type="button" id="publishAllBtn" class="btn btn-gold">💾 Simpan &amp; Terbitkan Semua</button>
+          <button type="button" id="previewBtn" class="btn btn-ghost">👁️ Pratonton di Website</button>
+          <button type="button" id="downloadJsonBtn" class="btn btn-ghost">⬇️ Muat Turun videos.json</button>
+        </div>
+
+        <p class="manage-hint">Susun urutan menggunakan butang <strong>Naik / Turun</strong>, edit tajuk atau penerangan terus dalam kotak, kemudian tekan <strong>Simpan &amp; Terbitkan Semua</strong>. Untuk tukar fail video slot tertentu, tekan <strong>🔄 Ganti Video</strong>.</p>
+
+        <div id="manageList" class="manage-list"></div>
+      </section>
+
+      <!-- TAB 3: TETAPAN & SAMBUNGAN GITHUB -->
+      <section id="panel-settings" class="tab-panel" role="tabpanel" hidden>
+        <div class="card settings-card">
+          <span class="kicker">SAMBUNGAN 1-KLIK</span>
+          <h2>Sambungkan Token GitHub (Sekali Sahaja)</h2>
+          <p class="muted">Token disimpan <strong>hanya dalam telefon/komputer ini sahaja</strong> (`localStorage`) dan tidak pernah dihantar ke mana-mana pelayan selain GitHub rasmi.</p>
+
+          <ol class="guide-steps">
+            <li>
+              Klik pautan ini (log masuk akaun <code>tgamiruddeen-cpu</code>):<br />
+              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-link">
+                https://github.com/settings/personal-access-tokens/new ↗
+              </a>
+            </li>
+            <li>
+              Isi <em>Token name</em> (contoh: <code>AMIRTECH VIDEO</code>), pilih <strong>Repository access → Only select repositories → <code>amir-tech-rog-global</code></strong>, kemudian di bahagian <strong>Repository permissions → Contents</strong> pilih <strong>Read and write</strong>.
+            </li>
+            <li>
+              Klik butang hijau <strong>Generate token</strong>, salin kod (<code>github_pat_...</code>), tampal di kotak bawah dan klik <strong>Simpan &amp; Uji Sambungan</strong>.
+            </li>
+          </ol>
+
+          <div class="field">
+            <label for="githubTokenInput">GitHub Personal Access Token</label>
+            <div class="input-with-btn">
+              <input id="githubTokenInput" type="password" placeholder="Tampal github_pat_... atau ghp_..." autocomplete="off" />
+              <button type="button" id="toggleTokenBtn" class="btn btn-ghost btn-sm">Tunjuk</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <button type="button" id="saveTokenBtn" class="btn btn-gold">Simpan &amp; Uji Sambungan</button>
+            <button type="button" id="clearTokenBtn" class="btn btn-danger-soft">Padam Token dari Peranti Ini</button>
+          </div>
+          <p id="tokenResult" class="inline-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card settings-card">
+          <span class="kicker">KESELAMATAN PANEL</span>
+          <h2>Tukar Kata Laluan Panel Video</h2>
+          <p class="muted">Kata laluan baharu akan disimpan dalam <code>videos.json</code> di GitHub apabila anda tekan <strong>Simpan Kata Laluan</strong>.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="newPasswordInput">Kata Laluan Baharu</label>
+              <input id="newPasswordInput" type="password" minlength="4" placeholder="Sekurang-kurangnya 4 aksara" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="confirmPasswordInput">Sahkan Kata Laluan Baharu</label>
+              <input id="confirmPasswordInput" type="password" minlength="4" placeholder="Taip semula kata laluan baharu" autocomplete="new-password" />
+            </div>
+          </div>
+          <button type="button" id="savePasswordBtn" class="btn btn-gold">Simpan Kata Laluan</button>
+          <p id="passwordResult" class="inline-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card settings-card">
+          <span class="kicker">PINTASAN MANUAL</span>
+          <h2>Buka Folder Assets di GitHub</h2>
+          <p class="muted">Jika anda mahu memuat naik fail video secara manual terus melalui laman GitHub:</p>
+          <a href="https://github.com/tgamiruddeen-cpu/amir-tech-rog-global/upload/main/assets" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Buka Folder assets di GitHub ↗
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL GANTI VIDEO SLOT SEDIA ADA -->
+  <div id="replaceModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="replaceModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="replaceModalTitle">Ganti Video</h3>
+        <button type="button" id="closeReplaceModal" class="icon-close" aria-label="Tutup">✕</button>
+      </div>
+      <p id="replaceSlotInfo" class="muted"></p>
+
+      <div class="mode-switch compact">
+        <button type="button" class="mode-btn is-active" data-replace-mode="upload">📤 Muat Naik Fail</button>
+        <button type="button" class="mode-btn" data-replace-mode="link">🔗 Tampal Pautan</button>
+      </div>
+
+      <div id="replaceUploadBox" class="field">
+        <label for="replaceFileInput">Pilih Fail Video Baharu (.mp4 / .webm / .mov, maks 24 MB)</label>
+        <input type="file" id="replaceFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+        <small id="replaceFileMeta" class="muted"></small>
+      </div>
+
+      <div id="replaceLinkBox" class="field" hidden>
+        <label for="replaceUrlInput">Pautan Baharu (TikTok / YouTube / Google Drive / MP4)</label>
+        <input type="url" id="replaceUrlInput" placeholder="https://..." />
+        <div id="replaceDetectedBadge" class="detected-badge" hidden></div>
+      </div>
+
+      <p id="replaceError" class="inline-warning" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" id="confirmReplaceBtn" class="btn btn-gold">Ganti &amp; Terbitkan</button>
+        <button type="button" id="cancelReplaceBtn" class="btn btn-ghost">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./admin-video.js?v=1"></script>
+</body>
+</html>

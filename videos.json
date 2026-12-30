@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30",
+  "adminPassword": "amir5037",
+  "videos": [
+    {
+      "id": "vid-01",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Pemeriksaan awal",
+      "description": "Pemeriksaan awal / paparan",
+      "sourceType": "mp4",
+      "url": "./assets/454840.mp4"
+    },
+    {
+      "id": "vid-02",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Pemeriksaan ruang enjin",
+      "description": "Rakaman pemeriksaan ruang enjin",
+      "sourceType": "mp4",
+      "url": "./assets/454677.mp4"
+    },
+    {
+      "id": "vid-03",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Peralatan bengkel",
+      "description": "Rakaman peralatan dan kerja bengkel",
+      "sourceType": "mp4",
+      "url": "./assets/454818.mp4"
+    },
+    {
+      "id": "vid-04",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Pemeriksaan komponen",
+      "description": "Komponen berkaitan sistem aircond",
+      "sourceType": "mp4",
+      "url": "./assets/454529.mp4"
+    },
+    {
+      "id": "vid-05",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Pemeriksaan kabin",
+      "description": "Kerja di bahagian kabin kenderaan",
+      "sourceType": "mp4",
+      "url": "./assets/454520.mp4"
+    },
+    {
+      "id": "vid-06",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Bacaan tekanan HP / LP",
+      "description": "Bacaan tolok tekanan HP dan LP",
+      "sourceType": "mp4",
+      "url": "./assets/446822.mp4"
+    },
+    {
+      "id": "vid-07",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Kerja pemeriksaan kabin",
+      "description": "Rakaman kerja di dalam kenderaan",
+      "sourceType": "mp4",
+      "url": "./assets/446814.mp4"
+    },
+    {
+      "id": "vid-08",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Semakan bacaan diagnostik",
+      "description": "Paparan bacaan alat diagnostik",
+      "sourceType": "mp4",
+      "url": "./assets/446808.mp4"
+    },
+    {
+      "id": "vid-09",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Proses servis aircond",
+      "description": "Proses kerja menggunakan peralatan bengkel",
+      "sourceType": "mp4",
+      "url": "./assets/440312.mp4"
+    },
+    {
+      "id": "vid-10",
+      "active": true,
+      "badge": "VIDEO KERJA",
+      "title": "Semakan bacaan akhir",
+      "description": "Peralatan dan semakan bacaan",
+      "sourceType": "mp4",
+      "url": "./assets/440339.mp4"
+    }
+  ]
+}

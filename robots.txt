@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /admin-video.html
 Sitemap: https://tgamiruddeen-cpu.github.io/amir-tech-rog-global/sitemap.xml

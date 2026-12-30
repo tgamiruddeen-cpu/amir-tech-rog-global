@@ -397,6 +397,19 @@ html.motion-user-opt-in .ai-orb,html.motion-user-opt-in .hero .eyebrow:before{an
 @keyframes gateFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes gatePopIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.video-gate-backdrop.is-open,.video-gate-dialog{animation:none!important}}
+/* Galeri video dinamik (YouTube / TikTok / Google Drive / Pautan & Pratonton Owner) */
+.video-embed-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#040b14;overflow:hidden}
+.video-embed-wrap.is-tiktok{aspect-ratio:9/14;max-height:460px;margin:0 auto;background:#040b14}
+.video-embed-frame{width:100%;height:100%;border:0;display:block}
+.video-link-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;padding:18px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(56,189,248,.18),transparent 65%),linear-gradient(160deg,#081d33,#050c18);color:#eef6ff}
+.video-link-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffe384;border:1px solid rgba(247,201,84,.45);background:rgba(247,201,84,.12)}
+.video-link-icon{width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:linear-gradient(130deg,#ffe384,#f1b72b);color:#142030;font-size:1.15rem;font-weight:900}
+.video-link-card p{margin:0;color:#b8d0e3;font-size:.82rem;max-width:240px}
+.video-preview-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:18px;border-radius:14px;border:1px solid rgba(247,201,84,.55);background:rgba(245,158,11,.14);color:#fef3c7;font-size:.88rem}
+.video-preview-actions{display:flex;gap:8px;flex-wrap:wrap}
+.video-preview-actions a,.video-preview-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 12px;border-radius:10px;font:inherit;font-size:.8rem;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid rgba(247,201,84,.55);background:#f7c954;color:#142030}
+.video-preview-actions button{background:rgba(7,19,31,.85);color:#fff;border-color:rgba(130,226,255,.45)}
+.video-empty-card{grid-column:1 / -1;text-align:center;padding:28px 18px}
 
 
 /* Analisa teknikal V6 — input meter readings and on-page results */
@@ -532,7 +545,7 @@ html.motion-user-opt-in .ai-orb,html.motion-user-opt-in .hero .eyebrow:before{an
 
 <section class="section v5-section" id="galeri">
   <div class="heading"><p class="eyebrow">VIDEO KERJA BENGKEL</p><h2>Lihat proses kerja<br><em>AMIR TECH ROG GLOBAL.</em></h2><p>Rakaman proses pemeriksaan, servis dan bacaan alat di bengkel.</p><button class="btn outline" id="openProtectedVideoFolder" type="button" aria-haspopup="dialog">Update video kerja</button></div>
-  <div class="video-grid"><article class="video-card featured-video-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(8,47,73,0.92), rgba(15,23,42,0.95)); border: 1.5px solid #0284c7; box-shadow: 0 10px 30px rgba(2,132,199,0.25); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px;"><span style="display:inline-block; padding: 4px 12px; background: rgba(56,189,248,0.15); border: 1px solid #38bdf8; border-radius: 9999px; font-size: 11px; font-weight: 700; color: #38bdf8; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">🌟 EKSKLUSIF · TAYANGAN 4K THREE.JS</span><h3 style="font-size: 1.5rem; color: #ffffff !important; margin: 0 0 10px 0; font-weight: 700;">Animasi Sinematik Sistem Kitaran Aircond Kereta 4K</h3><p style="color: #94a3b8 !important; max-width: 650px; margin: 0 auto 20px auto; font-size: 0.95rem; line-height: 1.6;">Tonton simulasi sinematik aliran refrigerant beresolusi tinggi 4K (12s) dengan pergerakan kamera dinamik dan paparan kitaran lengkap pendingin hawa automotif.</p><div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;"><a href="./system-aircond-4k.html" target="_blank" rel="noopener" class="btn" style="display: inline-flex; align-items: center; gap: 8px; background: #0284c7; color: #ffffff; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 4px 15px rgba(2,132,199,0.4);">🎬 TONTON SISTEM AIRCOND 4K (Animasi Sinematik 12s Three.js) ↗</a></div></article>
+  <div class="video-grid" id="videoGrid"><article class="video-card featured-video-card" style="grid-column: 1 / -1; background: linear-gradient(135deg, rgba(8,47,73,0.92), rgba(15,23,42,0.95)); border: 1.5px solid #0284c7; box-shadow: 0 10px 30px rgba(2,132,199,0.25); border-radius: 16px; padding: 24px; text-align: center; margin-bottom: 24px;"><span style="display:inline-block; padding: 4px 12px; background: rgba(56,189,248,0.15); border: 1px solid #38bdf8; border-radius: 9999px; font-size: 11px; font-weight: 700; color: #38bdf8; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;">🌟 EKSKLUSIF · TAYANGAN 4K THREE.JS</span><h3 style="font-size: 1.5rem; color: #ffffff !important; margin: 0 0 10px 0; font-weight: 700;">Animasi Sinematik Sistem Kitaran Aircond Kereta 4K</h3><p style="color: #94a3b8 !important; max-width: 650px; margin: 0 auto 20px auto; font-size: 0.95rem; line-height: 1.6;">Tonton simulasi sinematik aliran refrigerant beresolusi tinggi 4K (12s) dengan pergerakan kamera dinamik dan paparan kitaran lengkap pendingin hawa automotif.</p><div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;"><a href="./system-aircond-4k.html" target="_blank" rel="noopener" class="btn" style="display: inline-flex; align-items: center; gap: 8px; background: #0284c7; color: #ffffff; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: 0 4px 15px rgba(2,132,199,0.4);">🎬 TONTON SISTEM AIRCOND 4K (Animasi Sinematik 12s Three.js) ↗</a></div></article>
 
 <article class="video-card"><video controls preload="none" playsinline poster="./assets/hero-workshop.svg"><source src="./assets/454840.mp4" type="video/mp4">Pelayar anda tidak menyokong video.</video><div class="video-copy"><span>01 · VIDEO KERJA</span><h3>Pemeriksaan awal</h3><p>Pemeriksaan awal / paparan</p></div></article>
 <article class="video-card"><video controls preload="none" playsinline poster="./assets/hero-workshop.svg"><source src="./assets/454677.mp4" type="video/mp4">Pelayar anda tidak menyokong video.</video><div class="video-copy"><span>02 · VIDEO KERJA</span><h3>Pemeriksaan ruang enjin</h3><p>Rakaman pemeriksaan ruang enjin</p></div></article>
@@ -544,7 +557,7 @@ html.motion-user-opt-in .ai-orb,html.motion-user-opt-in .hero .eyebrow:before{an
 <article class="video-card"><video controls preload="none" playsinline poster="./assets/hero-workshop.svg"><source src="./assets/446808.mp4" type="video/mp4">Pelayar anda tidak menyokong video.</video><div class="video-copy"><span>08 · VIDEO KERJA</span><h3>Semakan bacaan diagnostik</h3><p>Paparan bacaan alat diagnostik</p></div></article>
 <article class="video-card"><video controls preload="none" playsinline poster="./assets/hero-workshop.svg"><source src="./assets/440312.mp4" type="video/mp4">Pelayar anda tidak menyokong video.</video><div class="video-copy"><span>09 · VIDEO KERJA</span><h3>Proses servis aircond</h3><p>Proses kerja menggunakan peralatan bengkel</p></div></article>
 <article class="video-card"><video controls preload="none" playsinline poster="./assets/hero-workshop.svg"><source src="./assets/440339.mp4" type="video/mp4">Pelayar anda tidak menyokong video.</video><div class="video-copy"><span>10 · VIDEO KERJA</span><h3>Semakan bacaan akhir</h3><p>Peralatan dan semakan bacaan</p></div></article>
-</div><p class="gallery-note"><b>Nota:</b> muat naik video ke folder <code>assets</code> dengan nama fail yang sama. Kekalkan folder assets dan fail logo/gambar sedia ada.</p></section>
+</div><p class="gallery-note">Semua rakaman proses pemeriksaan dan servis sebenar di bengkel <strong>AMIR TECH ROG GLOBAL</strong>.</p></section>
 <section class="section v5-section reviews-section" id="ulasan">
   <div class="heading">
     <p class="eyebrow">PANDANGAN PELANGGAN</p>
@@ -920,7 +933,7 @@ nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(n
  const input=document.getElementById('videoGatePassword');
  const message=document.getElementById('videoGateMessage');
  const cancel=document.getElementById('videoGateCancel');
- const target='https://github.com/tgamiruddeen-cpu/amir-tech-rog-global';
+ const target='./admin-video.html';
  if(!openBtn||!backdrop||!form||!input||!message||!cancel)return;
  function showGate(){backdrop.hidden=false;backdrop.classList.add('is-open');input.value='';message.textContent='';document.body.style.overflow='hidden';window.setTimeout(()=>input.focus(),50)}
  function closeGate(){backdrop.classList.remove('is-open');backdrop.hidden=true;document.body.style.overflow='';openBtn.focus()}
@@ -928,7 +941,7 @@ nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(n
  cancel.addEventListener('click',closeGate);
  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGate()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)closeGate()});
- form.addEventListener('submit',e=>{e.preventDefault();if(input.value.trim()==='amir5037'){message.textContent='';const newTab=window.open(target,'_blank','noopener,noreferrer');if(!newTab){message.textContent='Pelayar menyekat tab baharu. Tekan sekali lagi atau benarkan pop-up.';return}closeGate()}else{message.textContent='Kata laluan tidak betul. Cuba semula.';input.value='';input.focus()}});
+ form.addEventListener('submit',e=>{e.preventDefault();if(form.dataset.cmsBound==='1')return;if(input.value.trim().toLowerCase()==='amir5037'){message.textContent='';try{sessionStorage.setItem('amirtech_video_admin_unlocked_v1','1')}catch{}window.location.href=target}else{message.textContent='Kata laluan tidak betul. Cuba semula.';input.value='';input.focus()}});
 })();
 </script>
 
@@ -3239,4 +3252,5 @@ html[data-palette="rog"] .v8-back-top:hover {
 })();
 
 </script>
+<script type="module" src="./video-gallery.js?v=1"></script>
 </body></html>
