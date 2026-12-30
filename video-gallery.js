@@ -540,7 +540,6 @@ function setupVideoGate() {
 }
 
 async function init() {
-  setupVideoGate();
   await renderVideoGallery();
 }
 
