@@ -1,18 +1,17 @@
 /**
  * Modul logik teras CMS Video Kerja — AMIR TECH ROG GLOBAL
+ * Disambungkan terus ke Supabase Cloud (`video-manager` Edge Function + Storage 50 MB).
  * ES Module tulen (sifar kebergantungan), selamat untuk browser & Node.js.
  */
 
-export const REPO_OWNER = 'tgamiruddeen-cpu';
-export const REPO_NAME = 'amir-tech-rog-global';
-export const REPO_BRANCH = 'main';
+export const VIDEO_API_URL = 'https://gubkcbnjknvhtntkyrqd.supabase.co/functions/v1/video-manager';
 export const VIDEO_PREVIEW_STORAGE_KEY = 'amirtech_videos_preview_v1';
 export const VIDEO_ADMIN_SESSION_KEY = 'amirtech_video_admin_unlocked_v1';
-export const GITHUB_TOKEN_STORAGE_KEY = 'amirtech_github_token_v1';
-export const MAX_GITHUB_VIDEO_BYTES = 24 * 1024 * 1024; // 24 MB selamat untuk GitHub Contents API base64
+export const VIDEO_ADMIN_PASS_SESSION_KEY = 'amirtech_video_admin_pass_v1';
+export const MAX_CLOUD_VIDEO_BYTES = 50 * 1024 * 1024; // 50 MB Supabase Storage CDN
 
 export const DEFAULT_VIDEOS_CONFIG = {
-  version: 1,
+  version: 2,
   updatedAt: '2026-12-30',
   adminPassword: 'amir5037',
   videos: [
@@ -24,6 +23,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Pemeriksaan awal / paparan',
       sourceType: 'mp4',
       url: './assets/454840.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-02',
@@ -33,6 +33,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Rakaman pemeriksaan ruang enjin',
       sourceType: 'mp4',
       url: './assets/454677.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-03',
@@ -42,6 +43,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Rakaman peralatan dan kerja bengkel',
       sourceType: 'mp4',
       url: './assets/454818.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-04',
@@ -51,6 +53,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Komponen berkaitan sistem aircond',
       sourceType: 'mp4',
       url: './assets/454529.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-05',
@@ -60,6 +63,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Kerja di bahagian kabin kenderaan',
       sourceType: 'mp4',
       url: './assets/454520.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-06',
@@ -69,6 +73,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Bacaan tolok tekanan HP dan LP',
       sourceType: 'mp4',
       url: './assets/446822.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-07',
@@ -78,6 +83,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Rakaman kerja di dalam kenderaan',
       sourceType: 'mp4',
       url: './assets/446814.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-08',
@@ -87,6 +93,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Paparan bacaan alat diagnostik',
       sourceType: 'mp4',
       url: './assets/446808.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-09',
@@ -96,6 +103,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Proses kerja menggunakan peralatan bengkel',
       sourceType: 'mp4',
       url: './assets/440312.mp4',
+      storagePath: null,
     },
     {
       id: 'vid-10',
@@ -105,6 +113,7 @@ export const DEFAULT_VIDEOS_CONFIG = {
       description: 'Peralatan dan semakan bacaan',
       sourceType: 'mp4',
       url: './assets/440339.mp4',
+      storagePath: null,
     },
   ],
 };
@@ -283,7 +292,6 @@ export function parseVideoUrl(rawUrl) {
     };
   }
 
-  // Pautan web biasa
   return {
     valid: true,
     sourceType: 'link',
@@ -292,6 +300,22 @@ export function parseVideoUrl(rawUrl) {
     videoId: '',
     isShortLink: false,
     label: 'Pautan Video',
+  };
+}
+
+export function normalizeVideoRow(row, idx = 0) {
+  if (!row || typeof row !== 'object') return null;
+  const parsed = parseVideoUrl(row.url);
+  if (!parsed.valid) return null;
+  return {
+    id: String(row.id || `vid-${Date.now()}-${idx + 1}`).trim(),
+    active: row.active !== false,
+    badge: String(row.badge || 'VIDEO KERJA').trim().slice(0, 40) || 'VIDEO KERJA',
+    title: String(row.title || 'Video Kerja Bengkel').trim().slice(0, 100) || 'Video Kerja Bengkel',
+    description: String(row.description || '').trim().slice(0, 260),
+    sourceType: String(row.sourceType || row.source_type || parsed.sourceType),
+    url: parsed.normalizedUrl,
+    storagePath: row.storagePath || row.storage_path || null,
   };
 }
 
@@ -319,7 +343,7 @@ export function getMalaysiaDateIso(date = new Date()) {
 
 export function sanitizeVideoFilename(originalName, now = new Date()) {
   const raw = String(originalName ?? 'video.mp4').trim();
-  const extMatch = raw.match(/\.(mp4|webm|mov)$/i);
+  const extMatch = raw.match(/\.(mp4|webm|mov|m4v)$/i);
   const ext = extMatch ? extMatch[1].toLowerCase() : 'mp4';
 
   const baseName = raw.replace(/\.[A-Za-z0-9]+$/, '');
@@ -342,13 +366,12 @@ export function isManagedUploadedAsset(url) {
   const raw = String(url ?? '').trim();
   const cleaned = raw.replace(/^\.\//, '').replace(/^\/+/, '');
   if (cleaned.includes('..')) return false;
-  return /^assets\/video-kerja-[a-z0-9._-]+\.(mp4|webm|mov)$/i.test(cleaned);
+  return /^(assets\/)?video-kerja-[a-z0-9._-]+\.(mp4|webm|mov|m4v)$/i.test(cleaned);
 }
 
 export function getVideoMimeType(url) {
   const clean = String(url ?? '').split(/[?#]/)[0].toLowerCase();
   if (clean.endsWith('.webm')) return 'video/webm';
-  if (clean.endsWith('.mov')) return 'video/mp4';
   return 'video/mp4';
 }
 
@@ -364,21 +387,9 @@ export function mergeVideosConfig(base, override) {
   const o = override && typeof override === 'object' ? override : {};
 
   const rawList = Array.isArray(o.videos) ? o.videos : Array.isArray(b.videos) ? b.videos : [];
-  const videos = [];
-  rawList.forEach((item, idx) => {
-    if (!item || typeof item !== 'object') return;
-    const parsed = parseVideoUrl(item.url);
-    if (!parsed.valid) return;
-    videos.push({
-      id: String(item.id || `vid-${Date.now()}-${idx + 1}`).trim(),
-      active: item.active !== false,
-      badge: String(item.badge || 'VIDEO KERJA').trim().slice(0, 40) || 'VIDEO KERJA',
-      title: String(item.title || 'Video Kerja Bengkel').trim().slice(0, 100) || 'Video Kerja Bengkel',
-      description: String(item.description || '').trim().slice(0, 260),
-      sourceType: parsed.sourceType,
-      url: parsed.normalizedUrl,
-    });
-  });
+  const videos = rawList
+    .map((item, idx) => normalizeVideoRow(item, idx))
+    .filter(Boolean);
 
   const version = Number.isFinite(Number(o.version))
     ? Math.max(1, Math.floor(Number(o.version)))
@@ -397,43 +408,32 @@ export function mergeVideosConfig(base, override) {
   };
 }
 
-export function encodeUtf8ToBase64(text) {
-  const str = String(text ?? '');
-  if (typeof Buffer !== 'undefined' && typeof btoa === 'undefined') {
-    return Buffer.from(str, 'utf8').toString('base64');
+export async function callVideoApi(payload) {
+  const res = await fetch(VIDEO_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    data = null;
   }
-  const bytes = new TextEncoder().encode(str);
-  return arrayBufferToBase64(bytes.buffer);
-}
-
-export function arrayBufferToBase64(buffer) {
-  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
-  if (typeof Buffer !== 'undefined' && typeof btoa === 'undefined') {
-    return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64');
-  }
-  const CHUNK_SIZE = 0x8000; // 32 KB — elak stack overflow pada fail video besar
-  const parts = [];
-  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
-    const slice = bytes.subarray(i, Math.min(i + CHUNK_SIZE, bytes.length));
-    parts.push(String.fromCharCode.apply(null, slice));
-  }
-  return btoa(parts.join(''));
+  return { ok: res.ok && data?.ok !== false, status: res.status, data };
 }
 
 export async function loadLiveVideosConfig({ preferPreview = true } = {}) {
-  let hasLocalPreview = false;
-  let liveConfig = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, {});
-
   if (preferPreview && typeof localStorage !== 'undefined') {
     try {
       const savedRaw = localStorage.getItem(VIDEO_PREVIEW_STORAGE_KEY);
       if (savedRaw) {
         const parsedPreview = JSON.parse(savedRaw);
         if (parsedPreview && typeof parsedPreview === 'object' && Array.isArray(parsedPreview.videos)) {
-          hasLocalPreview = true;
           return {
             config: mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, parsedPreview),
             hasLocalPreview: true,
+            source: 'preview',
           };
         }
       }
@@ -442,15 +442,41 @@ export async function loadLiveVideosConfig({ preferPreview = true } = {}) {
     }
   }
 
+  // 1) Sumber utama: Supabase Cloud (live serta-merta)
+  try {
+    const res = await fetch(`${VIDEO_API_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.ok && Array.isArray(json.videos)) {
+        return {
+          config: mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, { videos: json.videos }),
+          hasLocalPreview: false,
+          source: 'cloud',
+        };
+      }
+    }
+  } catch {
+    // Fallback ke videos.json jika offline / pelayan sibuk
+  }
+
+  // 2) Sandaran: videos.json statik di GitHub Pages
   try {
     const res = await fetch(`./videos.json?t=${Date.now()}`, { cache: 'no-store' });
     if (res.ok) {
       const json = await res.json();
-      liveConfig = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, json);
+      return {
+        config: mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, json),
+        hasLocalPreview: false,
+        source: 'json',
+      };
     }
   } catch {
-    // Kekal dengan DEFAULT_VIDEOS_CONFIG jika offline / fetch gagal
+    // Fallback terakhir
   }
 
-  return { config: liveConfig, hasLocalPreview };
+  return {
+    config: mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, {}),
+    hasLocalPreview: false,
+    source: 'default',
+  };
 }

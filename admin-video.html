@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin-video.css?v=1" />
+  <link rel="stylesheet" href="./admin-video.css?v=2" />
 </head>
 <body>
   <!-- SKRIN KUNCI KATA LALUAN -->
@@ -19,7 +19,7 @@
       <img src="./assets/amir-tech-logo.jpg" alt="Logo AMIR TECH ROG GLOBAL" class="lock-logo" />
       <span class="kicker">AMIR TECH ROG GLOBAL</span>
       <h1 id="lockTitle">Panel Update Video Kerja</h1>
-      <p class="lock-desc">Masukkan kata laluan admin untuk memuat naik video baharu, tampal pautan TikTok / YouTube, atau mengurus senarai video bengkel.</p>
+      <p class="lock-desc">Masukkan kata laluan admin untuk memuat naik video baharu (sehingga 50 MB) atau tampal pautan TikTok / YouTube. Terus live serta-merta tanpa setup tambahan.</p>
 
       <form id="lockForm" class="lock-form">
         <label for="lockPassword" class="sr-only">Kata laluan</label>
@@ -30,7 +30,7 @@
           autocomplete="current-password"
           required
         />
-        <button type="submit" class="btn btn-gold btn-block">Masuk Panel Video</button>
+        <button type="submit" id="lockSubmitBtn" class="btn btn-gold btn-block">Masuk Panel Video</button>
       </form>
 
       <p id="lockError" class="lock-error" role="status" aria-live="polite"></p>
@@ -59,13 +59,12 @@
     </header>
 
     <main class="container main-content">
-      <!-- Status Sambungan GitHub -->
-      <div id="githubStatusBanner" class="status-banner is-warning" role="status">
+      <!-- Status Sambungan Cloud (Sentiasa Aktif!) -->
+      <div id="cloudStatusBanner" class="status-banner is-ok" role="status">
         <div class="status-banner-text">
-          <strong id="githubStatusTitle">Token GitHub belum disambungkan</strong>
-          <p id="githubStatusDesc">Sambungkan Token GitHub sekali sahaja untuk aktifkan muat naik 1-klik terus dari telefon atau komputer.</p>
+          <strong id="cloudStatusTitle">✅ Mod 1-Klik Live Aktif — Sedia Digunakan!</strong>
+          <p id="cloudStatusDesc">Muat naik video hingga 50 MB atau tampal pautan TikTok / YouTube — terus terbit serta-merta di amirtechrog.my tanpa sebarang setup.</p>
         </div>
-        <button type="button" id="openSettingsShortcut" class="btn btn-gold btn-sm">Buka Tetapan</button>
       </div>
 
       <!-- Notifikasi Kejayaan / Ralat Global -->
@@ -80,7 +79,7 @@
           🎬 Urus Video Sedia Ada <span id="videoCountBadge" class="tab-count">10</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
-          ⚙️ Tetapan &amp; Sambungan GitHub
+          ⚙️ Tetapan
         </button>
       </div>
 
@@ -90,7 +89,7 @@
           <button type="button" class="mode-btn is-active" data-mode="upload">
             <span class="mode-icon">📤</span>
             <strong>Muat Naik Fail Video</strong>
-            <small>.mp4 / .webm / .mov (maks 24 MB)</small>
+            <small>.mp4 / .webm / .mov (maks 50 MB · terus live)</small>
           </button>
           <button type="button" class="mode-btn" data-mode="link">
             <span class="mode-icon">🔗</span>
@@ -103,10 +102,10 @@
           <!-- Sub-mod Upload Fail -->
           <div id="addUploadBox" class="source-box">
             <label for="videoFileInput" class="dropzone" id="dropzone">
-              <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" hidden />
+              <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden />
               <span class="dropzone-icon">🎥</span>
               <strong id="dropzoneTitle">Tekan untuk pilih video dari telefon / komputer</strong>
-              <small id="dropzoneMeta">Sokong fail .mp4, .webm, .mov · Saiz disyorkan bawah 24 MB</small>
+              <small id="dropzoneMeta">Sokong fail .mp4, .webm, .mov · Maksimum 50 MB</small>
             </label>
             <p id="fileWarning" class="inline-warning" hidden></p>
             <div id="uploadPreviewWrap" class="preview-box" hidden>
@@ -162,7 +161,7 @@
               🚀 Muat Naik &amp; Terbitkan Terus
             </button>
           </div>
-          <p class="form-tip">Tip: Video bersaiz lebih 24 MB lebih laju jika dimuat naik ke <strong>YouTube Shorts</strong> atau <strong>TikTok</strong> dahulu, kemudian tampal pautannya di tab <em>Tampal Pautan</em>.</p>
+          <p class="form-tip">Tip: Video yang melebihi 50 MB lebih laju jika dimuat naik ke <strong>YouTube Shorts</strong> atau <strong>TikTok</strong> dahulu, kemudian tampal pautannya di tab <em>Tampal Pautan</em>.</p>
         </form>
       </section>
 
@@ -179,47 +178,22 @@
         <div id="manageList" class="manage-list"></div>
       </section>
 
-      <!-- TAB 3: TETAPAN & SAMBUNGAN GITHUB -->
+      <!-- TAB 3: TETAPAN -->
       <section id="panel-settings" class="tab-panel" role="tabpanel" hidden>
         <div class="card settings-card">
-          <span class="kicker">SAMBUNGAN 1-KLIK</span>
-          <h2>Sambungkan Token GitHub (Sekali Sahaja)</h2>
-          <p class="muted">Token disimpan <strong>hanya dalam telefon/komputer ini sahaja</strong> (`localStorage`) dan tidak pernah dihantar ke mana-mana pelayan selain GitHub rasmi.</p>
-
-          <ol class="guide-steps">
-            <li>
-              Klik pautan ini (log masuk akaun <code>tgamiruddeen-cpu</code>):<br />
-              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="text-link">
-                https://github.com/settings/personal-access-tokens/new ↗
-              </a>
-            </li>
-            <li>
-              Isi <em>Token name</em> (contoh: <code>AMIRTECH VIDEO</code>), pilih <strong>Repository access → Only select repositories → <code>amir-tech-rog-global</code></strong>, kemudian di bahagian <strong>Repository permissions → Contents</strong> pilih <strong>Read and write</strong>.
-            </li>
-            <li>
-              Klik butang hijau <strong>Generate token</strong>, salin kod (<code>github_pat_...</code>), tampal di kotak bawah dan klik <strong>Simpan &amp; Uji Sambungan</strong>.
-            </li>
-          </ol>
-
-          <div class="field">
-            <label for="githubTokenInput">GitHub Personal Access Token</label>
-            <div class="input-with-btn">
-              <input id="githubTokenInput" type="password" placeholder="Tampal github_pat_... atau ghp_..." autocomplete="off" />
-              <button type="button" id="toggleTokenBtn" class="btn btn-ghost btn-sm">Tunjuk</button>
-            </div>
-          </div>
-
+          <span class="kicker">STATUS PELAYAN CLOUD</span>
+          <h2>Sambungan Pelayan AMIR TECH</h2>
+          <p class="muted">Semua muat naik video dan kemas kini senarai diproses terus melalui pelayan selamat AMIR TECH (storan CDN pantas sehingga 50 MB setiap video). Tiada sebarang token atau setup tambahan diperlukan.</p>
           <div class="toolbar">
-            <button type="button" id="saveTokenBtn" class="btn btn-gold">Simpan &amp; Uji Sambungan</button>
-            <button type="button" id="clearTokenBtn" class="btn btn-danger-soft">Padam Token dari Peranti Ini</button>
+            <button type="button" id="testCloudBtn" class="btn btn-gold">Uji Sambungan</button>
           </div>
-          <p id="tokenResult" class="inline-status" role="status" aria-live="polite"></p>
+          <p id="cloudTestResult" class="inline-status" role="status" aria-live="polite"></p>
         </div>
 
         <div class="card settings-card">
           <span class="kicker">KESELAMATAN PANEL</span>
           <h2>Tukar Kata Laluan Panel Video</h2>
-          <p class="muted">Kata laluan baharu akan disimpan dalam <code>videos.json</code> di GitHub apabila anda tekan <strong>Simpan Kata Laluan</strong>.</p>
+          <p class="muted">Kata laluan baharu disulitkan (SHA-256) dan terus disimpan dengan selamat di pelayan.</p>
           <div class="form-grid">
             <div class="field">
               <label for="newPasswordInput">Kata Laluan Baharu</label>
@@ -235,12 +209,10 @@
         </div>
 
         <div class="card settings-card">
-          <span class="kicker">PINTASAN MANUAL</span>
-          <h2>Buka Folder Assets di GitHub</h2>
-          <p class="muted">Jika anda mahu memuat naik fail video secara manual terus melalui laman GitHub:</p>
-          <a href="https://github.com/tgamiruddeen-cpu/amir-tech-rog-global/upload/main/assets" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            Buka Folder assets di GitHub ↗
-          </a>
+          <span class="kicker">SANDARAN DATA</span>
+          <h2>Muat Turun Sandaran Senarai Video</h2>
+          <p class="muted">Simpan salinan fail <code>videos.json</code> terkini ke peranti anda bila-bila masa sebagai sandaran.</p>
+          <button type="button" id="settingsDownloadBtn" class="btn btn-ghost">⬇️ Muat Turun videos.json</button>
         </div>
       </section>
     </main>
@@ -261,8 +233,8 @@
       </div>
 
       <div id="replaceUploadBox" class="field">
-        <label for="replaceFileInput">Pilih Fail Video Baharu (.mp4 / .webm / .mov, maks 24 MB)</label>
-        <input type="file" id="replaceFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" />
+        <label for="replaceFileInput">Pilih Fail Video Baharu (.mp4 / .webm / .mov, maks 50 MB)</label>
+        <input type="file" id="replaceFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" />
         <small id="replaceFileMeta" class="muted"></small>
       </div>
 
@@ -270,6 +242,11 @@
         <label for="replaceUrlInput">Pautan Baharu (TikTok / YouTube / Google Drive / MP4)</label>
         <input type="url" id="replaceUrlInput" placeholder="https://..." />
         <div id="replaceDetectedBadge" class="detected-badge" hidden></div>
+      </div>
+
+      <div id="replaceProgressWrap" class="progress-wrap" hidden>
+        <div class="progress-bar"><div id="replaceProgressFill" class="progress-fill"></div></div>
+        <p id="replaceProgressText" class="progress-text">Memuat naik...</p>
       </div>
 
       <p id="replaceError" class="inline-warning" hidden></p>
@@ -283,6 +260,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./admin-video.js?v=1"></script>
+  <script type="module" src="./admin-video.js?v=2"></script>
 </body>
 </html>

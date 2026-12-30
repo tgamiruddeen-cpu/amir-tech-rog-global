@@ -1,30 +1,23 @@
 /**
  * Pengawal Panel Update Video Kerja 1-Klik — AMIR TECH ROG GLOBAL
+ * Mod Cloud Serta-Merta (Supabase Storage 50 MB + Edge Function `video-manager`).
  */
 import {
   DEFAULT_VIDEOS_CONFIG,
-  GITHUB_TOKEN_STORAGE_KEY,
-  MAX_GITHUB_VIDEO_BYTES,
-  REPO_BRANCH,
-  REPO_NAME,
-  REPO_OWNER,
+  MAX_CLOUD_VIDEO_BYTES,
+  VIDEO_ADMIN_PASS_SESSION_KEY,
   VIDEO_ADMIN_SESSION_KEY,
   VIDEO_PREVIEW_STORAGE_KEY,
-  arrayBufferToBase64,
-  encodeUtf8ToBase64,
+  callVideoApi,
   escapeHtml,
   formatBytes,
-  getMalaysiaDateIso,
   getVideoMimeType,
-  isManagedUploadedAsset,
-  loadLiveVideosConfig,
   mergeVideosConfig,
   parseVideoUrl,
-  sanitizeVideoFilename,
-  verifyAdminPassword,
-} from './video-cms.js?v=1';
+} from './video-cms.js?v=2';
 
 let state = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, {});
+let adminPassword = '';
 let addMode = 'upload';
 let replaceMode = 'upload';
 let selectedUploadFile = null;
@@ -59,143 +52,7 @@ function clearAlert() {
   if (box) box.hidden = true;
 }
 
-function getSavedToken() {
-  try {
-    return (localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || '').trim();
-  } catch {
-    return '';
-  }
-}
-
-function saveToken(token) {
-  try {
-    if (token) localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token.trim());
-    else localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
-  } catch {
-    // ignore
-  }
-}
-
-function encodeRepoPath(repoPath) {
-  return String(repoPath)
-    .replace(/^\/+/, '')
-    .split('/')
-    .map((seg) => encodeURIComponent(seg))
-    .join('/');
-}
-
-async function githubRequest(token, path, options = {}) {
-  const url = `https://api.github.com${path}`;
-  const res = await fetch(url, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${token}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(options.headers || {}),
-    },
-  });
-  let body = null;
-  try {
-    body = await res.json();
-  } catch {
-    body = null;
-  }
-  return { ok: res.ok, status: res.status, body };
-}
-
-async function githubTestConnection(token) {
-  if (!token) return { ok: false, message: 'Sila tampal Token GitHub terlebih dahulu.' };
-  const res = await githubRequest(token, `/repos/${REPO_OWNER}/${REPO_NAME}`);
-  if (!res.ok) {
-    if (res.status === 401) return { ok: false, message: 'Token tidak sah atau sudah tamat tempoh.' };
-    if (res.status === 403) return { ok: false, message: 'Token tiada kebenaran akses ke repo ini.' };
-    if (res.status === 404) return { ok: false, message: `Repo ${REPO_OWNER}/${REPO_NAME} tidak dijumpai.` };
-    return { ok: false, message: `Ralat GitHub (${res.status}): ${res.body?.message || 'Cuba semula.'}` };
-  }
-  const canPush = res.body?.permissions?.push === true || res.body?.permissions?.admin === true;
-  if (!canPush) {
-    return {
-      ok: false,
-      message: 'Token disambungkan tetapi tiada izin menulis (Contents: Read and write).',
-    };
-  }
-  return {
-    ok: true,
-    message: `Berjaya disambungkan ke ${REPO_OWNER}/${REPO_NAME} (branch ${REPO_BRANCH}).`,
-  };
-}
-
-async function githubGetFileSha(token, repoPath) {
-  const encoded = encodeRepoPath(repoPath);
-  const res = await githubRequest(
-    token,
-    `/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encoded}?ref=${encodeURIComponent(REPO_BRANCH)}`
-  );
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new Error(`Gagal semak fail ${repoPath} (${res.status}): ${res.body?.message || ''}`);
-  }
-  return res.body?.sha || null;
-}
-
-async function githubPutFile(token, repoPath, base64Content, message) {
-  const encoded = encodeRepoPath(repoPath);
-  const sha = await githubGetFileSha(token, repoPath);
-  const payload = {
-    message,
-    content: base64Content,
-    branch: REPO_BRANCH,
-    ...(sha ? { sha } : {}),
-  };
-  const res = await githubRequest(
-    token,
-    `/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encoded}`,
-    {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    }
-  );
-  if (!res.ok) {
-    throw new Error(`Gagal simpan ${repoPath} (${res.status}): ${res.body?.message || 'Sila semak token.'}`);
-  }
-  return res.body;
-}
-
-async function githubDeleteFile(token, repoPath, message) {
-  if (!isManagedUploadedAsset(repoPath)) {
-    throw new Error('Fail ini dilindungi dan tidak boleh dipadam secara automatik.');
-  }
-  const cleanPath = String(repoPath).replace(/^\.\//, '');
-  const sha = await githubGetFileSha(token, cleanPath);
-  if (!sha) return false;
-  const encoded = encodeRepoPath(cleanPath);
-  const res = await githubRequest(
-    token,
-    `/repos/${REPO_OWNER}/${REPO_NAME}/contents/${encoded}`,
-    {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, sha, branch: REPO_BRANCH }),
-    }
-  );
-  if (!res.ok) {
-    throw new Error(`Gagal padam ${cleanPath} (${res.status}): ${res.body?.message || ''}`);
-  }
-  return true;
-}
-
-async function publishVideosJson(token, commitMessage) {
-  const nextConfig = {
-    version: (Number(state.version) || 1) + 1,
-    updatedAt: getMalaysiaDateIso(),
-    adminPassword: state.adminPassword || 'amir5037',
-    videos: state.videos,
-  };
-  const jsonText = JSON.stringify(nextConfig, null, 2) + '\n';
-  await githubPutFile(token, 'videos.json', encodeUtf8ToBase64(jsonText), commitMessage);
-  state = nextConfig;
+function clearPreviewCache() {
   try {
     localStorage.removeItem(VIDEO_PREVIEW_STORAGE_KEY);
   } catch {
@@ -203,14 +60,42 @@ async function publishVideosJson(token, commitMessage) {
   }
 }
 
-function updateProgress(show, pct = 0, text = '') {
-  const wrap = $('uploadProgressWrap');
-  const fill = $('uploadProgressFill');
-  const label = $('uploadProgressText');
+function updateProgress(wrapId, fillId, textId, show, pct = 0, text = '') {
+  const wrap = $(wrapId);
+  const fill = $(fillId);
+  const label = $(textId);
   if (!wrap || !fill || !label) return;
   wrap.hidden = !show;
   fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
   label.textContent = text;
+}
+
+function uploadFileWithProgress(signedUrl, file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('PUT', signedUrl, true);
+    xhr.setRequestHeader('Content-Type', file.type || getVideoMimeType(file.name));
+    xhr.setRequestHeader('x-upsert', 'true');
+
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable && typeof onProgress === 'function') {
+        const pct = Math.round((ev.loaded / ev.total) * 100);
+        onProgress(pct, ev.loaded, ev.total);
+      }
+    };
+
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve();
+      } else {
+        reject(new Error(`Muat naik gagal (HTTP ${xhr.status}). Sila cuba semula.`));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error('Ralat rangkaian semasa memuat naik video.'));
+    xhr.onabort = () => reject(new Error('Muat naik dibatalkan.'));
+    xhr.send(file);
+  });
 }
 
 function switchTab(tabName) {
@@ -233,50 +118,6 @@ function updateCountBadge() {
   badge.textContent = `${activeCount}/${state.videos.length}`;
 }
 
-async function refreshGithubBanner() {
-  const banner = $('githubStatusBanner');
-  const title = $('githubStatusTitle');
-  const desc = $('githubStatusDesc');
-  const btn = $('openSettingsShortcut');
-  const token = getSavedToken();
-
-  if (!banner || !title || !desc || !btn) return;
-  if (!token) {
-    banner.className = 'status-banner is-warning';
-    title.textContent = 'Token GitHub belum disambungkan';
-    desc.textContent = 'Sambungkan Token GitHub sekali sahaja untuk aktifkan muat naik 1-klik terus dari telefon atau komputer.';
-    btn.hidden = false;
-    return;
-  }
-
-  const check = await githubTestConnection(token);
-  if (check.ok) {
-    banner.className = 'status-banner is-ok';
-    title.textContent = 'Mod 1-Klik Live Aktif';
-    desc.textContent = 'Setiap video baharu atau suntingan terus diterbitkan ke amirtechrog.my.';
-    btn.hidden = true;
-  } else {
-    banner.className = 'status-banner is-warning';
-    title.textContent = 'Sambungan GitHub perlu disemak';
-    desc.textContent = check.message;
-    btn.hidden = false;
-  }
-}
-
-function requireTokenOrRedirect() {
-  const token = getSavedToken();
-  if (!token) {
-    switchTab('settings');
-    showAlert(
-      'error',
-      'Sila sambungkan <strong>Token GitHub</strong> terlebih dahulu di tab <strong>Tetapan</strong> (setup sekali sahaja).'
-    );
-    showToast('Token GitHub diperlukan');
-    return '';
-  }
-  return token;
-}
-
 function setAddMode(mode) {
   addMode = mode;
   document.querySelectorAll('[data-mode]').forEach((btn) => {
@@ -296,7 +137,7 @@ function clearSelectedFile() {
   }
   $('videoFileInput').value = '';
   $('dropzoneTitle').textContent = 'Tekan untuk pilih video dari telefon / komputer';
-  $('dropzoneMeta').textContent = 'Sokong fail .mp4, .webm, .mov · Saiz disyorkan bawah 24 MB';
+  $('dropzoneMeta').textContent = 'Sokong fail .mp4, .webm, .mov · Maksimum 50 MB';
   $('uploadPreviewWrap').hidden = true;
   $('uploadPreviewVideo').removeAttribute('src');
   $('fileWarning').hidden = true;
@@ -313,9 +154,9 @@ function handleSelectedFile(file) {
   $('dropzoneMeta').textContent = `Saiz fail: ${formatBytes(file.size)}`;
 
   const warn = $('fileWarning');
-  if (file.size > MAX_GITHUB_VIDEO_BYTES) {
+  if (file.size > MAX_CLOUD_VIDEO_BYTES) {
     warn.hidden = false;
-    warn.textContent = `Saiz fail (${formatBytes(file.size)}) melebihi had 24 MB GitHub. Sila mampatkan video atau muat naik ke YouTube Shorts / TikTok dahulu, kemudian guna tab "Tampal Pautan".`;
+    warn.textContent = `Saiz fail (${formatBytes(file.size)}) melebihi had 50 MB. Sila mampatkan video atau muat naik ke YouTube Shorts / TikTok dahulu, kemudian guna tab "Tampal Pautan".`;
   } else {
     warn.hidden = true;
   }
@@ -365,8 +206,6 @@ function updateLinkPreview(urlValue, badgeEl, previewEl = null) {
 async function handleAddVideoSubmit(e) {
   e.preventDefault();
   clearAlert();
-  const token = requireTokenOrRedirect();
-  if (!token) return;
 
   const title = $('newVideoTitle').value.trim();
   const badge = $('newVideoBadge').value.trim() || 'VIDEO KERJA';
@@ -383,23 +222,43 @@ async function handleAddVideoSubmit(e) {
 
   try {
     let finalUrl = '';
+    let finalStoragePath = null;
     let finalSourceType = 'mp4';
 
     if (addMode === 'upload') {
       if (!selectedUploadFile) {
         throw new Error('Sila pilih fail video (.mp4 / .webm / .mov) dahulu.');
       }
-      if (selectedUploadFile.size > MAX_GITHUB_VIDEO_BYTES) {
-        throw new Error('Saiz fail melebihi had 24 MB. Guna pautan TikTok / YouTube Shorts.');
+      if (selectedUploadFile.size > MAX_CLOUD_VIDEO_BYTES) {
+        throw new Error('Saiz fail melebihi had 50 MB. Guna pautan TikTok / YouTube Shorts.');
       }
-      updateProgress(true, 18, 'Langkah 1/2: Menyediakan fail video...');
-      const buf = await selectedUploadFile.arrayBuffer();
-      const base64 = arrayBufferToBase64(buf);
-      const repoPath = sanitizeVideoFilename(selectedUploadFile.name);
 
-      updateProgress(true, 45, `Langkah 1/2: Memuat naik ${selectedUploadFile.name} ke GitHub...`);
-      await githubPutFile(token, repoPath, base64, `chore: tambah video kerja ${title}`);
-      finalUrl = `./${repoPath}`;
+      updateProgress('uploadProgressWrap', 'uploadProgressFill', 'uploadProgressText', true, 8, 'Menyediakan ruang muat naik...');
+      const signRes = await callVideoApi({
+        action: 'create_upload_url',
+        password: adminPassword,
+        filename: selectedUploadFile.name,
+        contentType: selectedUploadFile.type || getVideoMimeType(selectedUploadFile.name),
+        fileSize: selectedUploadFile.size,
+      });
+      if (!signRes.ok) {
+        throw new Error(signRes.data?.error || 'Gagal menyediakan muat naik.');
+      }
+
+      await uploadFileWithProgress(signRes.data.signedUrl, selectedUploadFile, (pct, loaded, total) => {
+        const mapped = 12 + Math.round(pct * 0.72);
+        updateProgress(
+          'uploadProgressWrap',
+          'uploadProgressFill',
+          'uploadProgressText',
+          true,
+          mapped,
+          `Memuat naik video: ${pct}% (${formatBytes(loaded)} / ${formatBytes(total)})`,
+        );
+      });
+
+      finalUrl = signRes.data.publicUrl;
+      finalStoragePath = signRes.data.storagePath;
       finalSourceType = 'mp4';
     } else {
       const parsed = parseVideoUrl($('videoUrlInput').value);
@@ -408,25 +267,30 @@ async function handleAddVideoSubmit(e) {
       }
       finalUrl = parsed.normalizedUrl;
       finalSourceType = parsed.sourceType;
-      updateProgress(true, 45, 'Langkah 1/2: Pautan video disahkan...');
+      updateProgress('uploadProgressWrap', 'uploadProgressFill', 'uploadProgressText', true, 55, 'Menyimpan pautan video...');
     }
 
-    const newItem = {
-      id: `vid-${Date.now()}`,
-      active: true,
-      badge,
-      title,
-      description,
-      sourceType: finalSourceType,
-      url: finalUrl,
-    };
+    updateProgress('uploadProgressWrap', 'uploadProgressFill', 'uploadProgressText', true, 90, 'Menerbitkan terus ke website...');
+    const addRes = await callVideoApi({
+      action: 'add_video',
+      password: adminPassword,
+      putOnTop,
+      video: {
+        title,
+        badge,
+        description,
+        url: finalUrl,
+        sourceType: finalSourceType,
+        storagePath: finalStoragePath,
+      },
+    });
+    if (!addRes.ok) {
+      throw new Error(addRes.data?.error || 'Gagal menerbitkan video.');
+    }
 
-    if (putOnTop) state.videos.unshift(newItem);
-    else state.videos.push(newItem);
-
-    updateProgress(true, 80, 'Langkah 2/2: Mengemas kini senarai video di website...');
-    await publishVideosJson(token, `feat: kemas kini senarai video (${title})`);
-    updateProgress(true, 100, 'Siap diterbitkan!');
+    state = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, { videos: addRes.data.videos });
+    clearPreviewCache();
+    updateProgress('uploadProgressWrap', 'uploadProgressFill', 'uploadProgressText', true, 100, 'Siap — video sudah LIVE!');
 
     $('addVideoForm').reset();
     $('newVideoBadge').value = 'VIDEO KERJA';
@@ -438,14 +302,14 @@ async function handleAddVideoSubmit(e) {
 
     showAlert(
       'success',
-      `✅ Video <strong>${escapeHtml(title)}</strong> berjaya diterbitkan! Tunggu 30–60 saat kemudian buka <a href="https://amirtechrog.my/#galeri" target="_blank" rel="noopener noreferrer">amirtechrog.my/#galeri ↗</a> dan tekan segar semula (refresh).`
+      `✅ Berjaya! Video <strong>${escapeHtml(title)}</strong> sudah <strong>LIVE sekarang</strong> di <a href="https://amirtechrog.my/#galeri" target="_blank" rel="noopener noreferrer">amirtechrog.my/#galeri ↗</a>`
     );
-    showToast('Video berjaya diterbitkan!');
+    showToast('Video sudah LIVE di website!');
   } catch (err) {
     showAlert('error', `Ralat: ${escapeHtml(err.message || 'Gagal menerbitkan video.')}`);
   } finally {
     submitBtn.disabled = false;
-    setTimeout(() => updateProgress(false), 1200);
+    setTimeout(() => updateProgress('uploadProgressWrap', 'uploadProgressFill', 'uploadProgressText', false), 1400);
   }
 }
 
@@ -548,31 +412,13 @@ function renderManageList() {
       openReplaceModal(idx);
     });
 
-    card.querySelector('[data-action="delete"]')?.addEventListener('click', async () => {
+    card.querySelector('[data-action="delete"]')?.addEventListener('click', () => {
       const target = state.videos[idx];
       if (!target) return;
       if (!confirm(`Padam video "${target.title}" daripada senarai?`)) return;
-
-      let alsoDeleteFile = false;
-      if (isManagedUploadedAsset(target.url) && getSavedToken()) {
-        alsoDeleteFile = confirm(
-          'Video ini dimuat naik melalui Panel Video. Padam juga fail asalnya daripada GitHub supaya repo kekal kemas?'
-        );
-      }
-
       state.videos.splice(idx, 1);
       renderManageList();
-
-      if (alsoDeleteFile) {
-        try {
-          await githubDeleteFile(getSavedToken(), target.url, `chore: padam fail video ${target.title}`);
-          showToast('Fail video lama dipadam dari GitHub');
-        } catch (err) {
-          showAlert('error', `Senarai dikemas kini tetapi gagal padam fail asal: ${escapeHtml(err.message)}`);
-        }
-      } else {
-        showToast('Video dibuang dari draf — tekan Simpan & Terbitkan Semua');
-      }
+      showToast('Video dibuang dari draf — tekan Simpan & Terbitkan Semua');
     });
   });
 }
@@ -597,6 +443,7 @@ function openReplaceModal(idx) {
   $('replaceUrlInput').value = '';
   $('replaceDetectedBadge').hidden = true;
   $('replaceError').hidden = true;
+  updateProgress('replaceProgressWrap', 'replaceProgressFill', 'replaceProgressText', false);
   setReplaceMode('upload');
   $('replaceModal').hidden = false;
 }
@@ -612,46 +459,60 @@ async function handleConfirmReplace() {
   const item = state.videos[replaceTargetIndex];
   if (!item) return;
 
-  const token = requireTokenOrRedirect();
-  if (!token) {
-    closeReplaceModal();
-    return;
-  }
-
   const btn = $('confirmReplaceBtn');
   btn.disabled = true;
   btn.textContent = 'Menyimpan...';
 
   try {
     let nextUrl = '';
-    let nextType = 'mp4';
+    let nextStoragePath = null;
 
     if (replaceMode === 'upload') {
       const file = $('replaceFileInput').files?.[0];
       if (!file) throw new Error('Sila pilih fail video baharu.');
-      if (file.size > MAX_GITHUB_VIDEO_BYTES) {
-        throw new Error(`Saiz fail (${formatBytes(file.size)}) melebihi 24 MB.`);
+      if (file.size > MAX_CLOUD_VIDEO_BYTES) {
+        throw new Error(`Saiz fail (${formatBytes(file.size)}) melebihi 50 MB.`);
       }
-      const buf = await file.arrayBuffer();
-      const repoPath = sanitizeVideoFilename(file.name);
-      await githubPutFile(token, repoPath, arrayBufferToBase64(buf), `chore: ganti video ${item.title}`);
-      nextUrl = `./${repoPath}`;
-      nextType = 'mp4';
+
+      updateProgress('replaceProgressWrap', 'replaceProgressFill', 'replaceProgressText', true, 10, 'Menyediakan muat naik...');
+      const signRes = await callVideoApi({
+        action: 'create_upload_url',
+        password: adminPassword,
+        filename: file.name,
+        contentType: file.type || getVideoMimeType(file.name),
+        fileSize: file.size,
+      });
+      if (!signRes.ok) throw new Error(signRes.data?.error || 'Gagal menyediakan muat naik.');
+
+      await uploadFileWithProgress(signRes.data.signedUrl, file, (pct) => {
+        updateProgress('replaceProgressWrap', 'replaceProgressFill', 'replaceProgressText', true, 12 + Math.round(pct * 0.76), `Memuat naik: ${pct}%`);
+      });
+
+      nextUrl = signRes.data.publicUrl;
+      nextStoragePath = signRes.data.storagePath;
     } else {
       const parsed = parseVideoUrl($('replaceUrlInput').value);
       if (!parsed.valid) throw new Error('Pautan baharu tidak sah.');
       nextUrl = parsed.normalizedUrl;
-      nextType = parsed.sourceType;
     }
 
-    item.url = nextUrl;
-    item.sourceType = nextType;
-    await publishVideosJson(token, `feat: ganti sumber video (${item.title})`);
+    updateProgress('replaceProgressWrap', 'replaceProgressFill', 'replaceProgressText', true, 94, 'Mengemas kini website...');
+    const repRes = await callVideoApi({
+      action: 'replace_video',
+      password: adminPassword,
+      id: item.id,
+      url: nextUrl,
+      storagePath: nextStoragePath,
+    });
+    if (!repRes.ok) throw new Error(repRes.data?.error || 'Gagal mengganti video.');
+
+    state = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, { videos: repRes.data.videos });
+    clearPreviewCache();
     closeReplaceModal();
     renderManageList();
     showAlert(
       'success',
-      `✅ Sumber video untuk <strong>${escapeHtml(item.title)}</strong> berjaya diganti dan diterbitkan!`
+      `✅ Sumber video untuk <strong>${escapeHtml(item.title)}</strong> berjaya diganti &amp; sudah LIVE sekarang!`
     );
     showToast('Video berjaya diganti!');
   } catch (err) {
@@ -660,6 +521,7 @@ async function handleConfirmReplace() {
   } finally {
     btn.disabled = false;
     btn.textContent = 'Ganti & Terbitkan';
+    updateProgress('replaceProgressWrap', 'replaceProgressFill', 'replaceProgressText', false);
   }
 }
 
@@ -675,7 +537,10 @@ function saveLocalPreviewAndOpen() {
 }
 
 function downloadVideosJson() {
-  const blob = new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' });
+  const blob = new Blob(
+    [JSON.stringify({ version: state.version, updatedAt: state.updatedAt, videos: state.videos }, null, 2) + '\n'],
+    { type: 'application/json' },
+  );
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -687,37 +552,55 @@ function downloadVideosJson() {
   showToast('Fail videos.json dimuat turun');
 }
 
-async function openAdminApp() {
+async function loginWithPassword(enteredPassword) {
+  const res = await callVideoApi({ action: 'login', password: enteredPassword });
+  if (!res.ok) {
+    return { ok: false, error: res.data?.error || 'Kata laluan tidak betul. Cuba semula.' };
+  }
+  adminPassword = enteredPassword;
+  state = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, { videos: res.data.videos });
+  try {
+    sessionStorage.setItem(VIDEO_ADMIN_SESSION_KEY, '1');
+    sessionStorage.setItem(VIDEO_ADMIN_PASS_SESSION_KEY, enteredPassword);
+  } catch {
+    // ignore
+  }
   $('lockGate').hidden = true;
   $('adminApp').hidden = false;
-  $('githubTokenInput').value = getSavedToken();
   renderManageList();
-  await refreshGithubBanner();
+  return { ok: true };
 }
 
 function bindEvents() {
-  // Skrin Kunci
-  $('lockForm').addEventListener('submit', (e) => {
+  $('lockForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const val = $('lockPassword').value;
-    if (verifyAdminPassword(val, state.adminPassword)) {
-      $('lockError').textContent = '';
-      try {
-        sessionStorage.setItem(VIDEO_ADMIN_SESSION_KEY, '1');
-      } catch {
-        // ignore
+    const val = $('lockPassword').value.trim();
+    const errEl = $('lockError');
+    const btn = $('lockSubmitBtn');
+    errEl.textContent = 'Mengesahkan kata laluan...';
+    btn.disabled = true;
+
+    try {
+      const result = await loginWithPassword(val);
+      if (result.ok) {
+        errEl.textContent = '';
+      } else {
+        errEl.textContent = result.error;
+        $('lockPassword').value = '';
+        $('lockPassword').focus();
       }
-      openAdminApp();
-    } else {
-      $('lockError').textContent = 'Kata laluan tidak betul. Cuba semula.';
-      $('lockPassword').value = '';
-      $('lockPassword').focus();
+    } catch {
+      errEl.textContent = 'Gagal menyambung ke pelayan. Semak internet dan cuba semula.';
+    } finally {
+      btn.disabled = false;
     }
   });
 
   $('logoutBtn').addEventListener('click', () => {
+    adminPassword = '';
     try {
       sessionStorage.removeItem(VIDEO_ADMIN_SESSION_KEY);
+      sessionStorage.removeItem(VIDEO_ADMIN_PASS_SESSION_KEY);
     } catch {
       // ignore
     }
@@ -726,13 +609,10 @@ function bindEvents() {
     $('lockPassword').value = '';
   });
 
-  // Tab navigasi
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
-  $('openSettingsShortcut').addEventListener('click', () => switchTab('settings'));
 
-  // Mod Tambah Video
   document.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => setAddMode(btn.dataset.mode));
   });
@@ -759,18 +639,23 @@ function bindEvents() {
 
   $('addVideoForm').addEventListener('submit', handleAddVideoSubmit);
 
-  // Urus Video
   $('publishAllBtn').addEventListener('click', async () => {
     clearAlert();
-    const token = requireTokenOrRedirect();
-    if (!token) return;
     const btn = $('publishAllBtn');
     btn.disabled = true;
     try {
-      await publishVideosJson(token, 'feat: kemas kini susunan & maklumat video kerja');
+      const res = await callVideoApi({
+        action: 'save_all',
+        password: adminPassword,
+        videos: state.videos,
+      });
+      if (!res.ok) throw new Error(res.data?.error || 'Gagal menyimpan perubahan.');
+      state = mergeVideosConfig(DEFAULT_VIDEOS_CONFIG, { videos: res.data.videos });
+      clearPreviewCache();
+      renderManageList();
       showAlert(
         'success',
-        '✅ Semua perubahan berjaya diterbitkan ke GitHub! Tunggu ~30–60 saat dan refresh <a href="https://amirtechrog.my/#galeri" target="_blank" rel="noopener noreferrer">amirtechrog.my/#galeri ↗</a>.'
+        '✅ Semua perubahan berjaya disimpan &amp; sudah <strong>LIVE sekarang</strong> di <a href="https://amirtechrog.my/#galeri" target="_blank" rel="noopener noreferrer">amirtechrog.my/#galeri ↗</a>.'
       );
       showToast('Berjaya diterbitkan!');
     } catch (err) {
@@ -783,6 +668,7 @@ function bindEvents() {
   $('previewBtn').addEventListener('click', saveLocalPreviewAndOpen);
   $('topPreviewBtn').addEventListener('click', saveLocalPreviewAndOpen);
   $('downloadJsonBtn').addEventListener('click', downloadVideosJson);
+  $('settingsDownloadBtn').addEventListener('click', downloadVideosJson);
 
   // Modal Ganti Video
   document.querySelectorAll('[data-replace-mode]').forEach((btn) => {
@@ -799,39 +685,24 @@ function bindEvents() {
   $('cancelReplaceBtn').addEventListener('click', closeReplaceModal);
   $('confirmReplaceBtn').addEventListener('click', handleConfirmReplace);
 
-  // Tetapan Token GitHub
-  $('toggleTokenBtn').addEventListener('click', () => {
-    const inp = $('githubTokenInput');
-    const isPwd = inp.type === 'password';
-    inp.type = isPwd ? 'text' : 'password';
-    $('toggleTokenBtn').textContent = isPwd ? 'Sembunyi' : 'Tunjuk';
-  });
-
-  $('saveTokenBtn').addEventListener('click', async () => {
-    const token = $('githubTokenInput').value.trim();
-    const resEl = $('tokenResult');
-    resEl.className = 'inline-status';
-    resEl.textContent = 'Menguji sambungan ke GitHub...';
-    const check = await githubTestConnection(token);
-    if (check.ok) {
-      saveToken(token);
-      resEl.className = 'inline-status is-ok';
-      resEl.textContent = `✅ ${check.message}`;
-      showToast('Token GitHub aktif!');
-      await refreshGithubBanner();
-    } else {
-      resEl.className = 'inline-status is-error';
-      resEl.textContent = `✕ ${check.message}`;
+  // Uji sambungan cloud
+  $('testCloudBtn').addEventListener('click', async () => {
+    const el = $('cloudTestResult');
+    el.className = 'inline-status';
+    el.textContent = 'Menguji sambungan...';
+    try {
+      const res = await callVideoApi({ action: 'login', password: adminPassword });
+      if (res.ok) {
+        el.className = 'inline-status is-ok';
+        el.textContent = `✅ Sambungan aktif! (${res.data.videos.length} rekod video di pelayan Cloud).`;
+      } else {
+        el.className = 'inline-status is-error';
+        el.textContent = `✕ ${res.data?.error || 'Gagal menguji sambungan.'}`;
+      }
+    } catch {
+      el.className = 'inline-status is-error';
+      el.textContent = '✕ Ralat rangkaian semasa menguji sambungan.';
     }
-  });
-
-  $('clearTokenBtn').addEventListener('click', async () => {
-    saveToken('');
-    $('githubTokenInput').value = '';
-    const resEl = $('tokenResult');
-    resEl.className = 'inline-status';
-    resEl.textContent = 'Token telah dipadam daripada peranti ini.';
-    await refreshGithubBanner();
   });
 
   // Tukar Kata Laluan Admin
@@ -852,17 +723,24 @@ function bindEvents() {
       return;
     }
 
-    const token = requireTokenOrRedirect();
-    if (!token) return;
-
     resEl.textContent = 'Menyimpan kata laluan baharu...';
     try {
-      state.adminPassword = p1;
-      await publishVideosJson(token, 'chore: kemas kini kata laluan panel video');
+      const res = await callVideoApi({
+        action: 'change_password',
+        password: adminPassword,
+        newPassword: p1,
+      });
+      if (!res.ok) throw new Error(res.data?.error || 'Gagal menukar kata laluan.');
+      adminPassword = p1;
+      try {
+        sessionStorage.setItem(VIDEO_ADMIN_PASS_SESSION_KEY, p1);
+      } catch {
+        // ignore
+      }
       $('newPasswordInput').value = '';
       $('confirmPasswordInput').value = '';
       resEl.className = 'inline-status is-ok';
-      resEl.textContent = '✅ Kata laluan baharu berjaya disimpan & diterbitkan.';
+      resEl.textContent = '✅ Kata laluan baharu berjaya disimpan di pelayan!';
       showToast('Kata laluan dikemas kini!');
     } catch (err) {
       resEl.className = 'inline-status is-error';
@@ -873,18 +751,26 @@ function bindEvents() {
 
 async function init() {
   bindEvents();
-  const { config } = await loadLiveVideosConfig({ preferPreview: false });
-  state = config;
 
-  let unlocked = false;
+  let savedPass = '';
   try {
-    unlocked = sessionStorage.getItem(VIDEO_ADMIN_SESSION_KEY) === '1';
+    if (sessionStorage.getItem(VIDEO_ADMIN_SESSION_KEY) === '1') {
+      savedPass = sessionStorage.getItem(VIDEO_ADMIN_PASS_SESSION_KEY) || '';
+    }
   } catch {
-    unlocked = false;
+    savedPass = '';
   }
 
-  if (unlocked) {
-    await openAdminApp();
+  if (savedPass) {
+    const result = await loginWithPassword(savedPass).catch(() => ({ ok: false }));
+    if (!result.ok) {
+      try {
+        sessionStorage.removeItem(VIDEO_ADMIN_SESSION_KEY);
+        sessionStorage.removeItem(VIDEO_ADMIN_PASS_SESSION_KEY);
+      } catch {
+        // ignore
+      }
+    }
   }
 }
 

@@ -941,7 +941,7 @@ nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(n
  cancel.addEventListener('click',closeGate);
  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeGate()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!backdrop.hidden)closeGate()});
- form.addEventListener('submit',e=>{e.preventDefault();if(form.dataset.cmsBound==='1')return;if(input.value.trim().toLowerCase()==='amir5037'){message.textContent='';try{sessionStorage.setItem('amirtech_video_admin_unlocked_v1','1')}catch{}window.location.href=target}else{message.textContent='Kata laluan tidak betul. Cuba semula.';input.value='';input.focus()}});
+ form.addEventListener('submit',e=>{e.preventDefault();if(form.dataset.cmsBound==='1')return;const pw=input.value.trim();if(pw.toLowerCase()==='amir5037'){message.textContent='';try{sessionStorage.setItem('amirtech_video_admin_unlocked_v1','1');sessionStorage.setItem('amirtech_video_admin_pass_v1',pw)}catch{}window.location.href=target}else{message.textContent='Kata laluan tidak betul. Cuba semula.';input.value='';input.focus()}});
 })();
 </script>
 
@@ -3252,5 +3252,5 @@ html[data-palette="rog"] .v8-back-top:hover {
 })();
 
 </script>
-<script type="module" src="./video-gallery.js?v=1"></script>
+<script type="module" src="./video-gallery.js?v=2"></script>
 </body></html>

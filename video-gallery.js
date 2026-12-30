@@ -1,19 +1,18 @@
 /**
- * Pemapar Galeri Video Dinamik & Gerbang Kata Laluan Panel Video
+ * Pemapar Galeri Video Dinamik & Gerbang Kata Laluan Panel Video (Supabase Cloud)
  * Laman Utama: https://amirtechrog.my/#galeri
  */
 import {
-  DEFAULT_VIDEOS_CONFIG,
+  VIDEO_ADMIN_PASS_SESSION_KEY,
   VIDEO_ADMIN_SESSION_KEY,
   VIDEO_PREVIEW_STORAGE_KEY,
+  callVideoApi,
   escapeHtml,
   getVideoMimeType,
   loadLiveVideosConfig,
   parseVideoUrl,
   verifyAdminPassword,
-} from './video-cms.js?v=1';
-
-let activeConfig = DEFAULT_VIDEOS_CONFIG;
+} from './video-cms.js?v=2';
 
 function buildVideoCardHtml(video, displayIndex) {
   const num = String(displayIndex + 1).padStart(2, '0');
@@ -62,7 +61,7 @@ function renderPreviewBanner(show) {
   banner.id = 'videoPreviewBanner';
   banner.className = 'video-preview-banner';
   banner.innerHTML = `
-    <span><strong>Mod Pratonton Owner aktif</strong> — perubahan ini hanya kelihatan di peranti anda sebelum diterbitkan ke GitHub.</span>
+    <span><strong>Mod Pratonton Owner aktif</strong> — perubahan ini hanya kelihatan di peranti anda sebelum diterbitkan.</span>
     <div class="video-preview-actions">
       <a href="./admin-video.html">Kembali ke Panel Video</a>
       <button type="button" id="exitVideoPreviewBtn">Tutup Pratonton</button>
@@ -93,7 +92,6 @@ export async function renderVideoGallery() {
   if (!grid) return;
 
   const { config, hasLocalPreview } = await loadLiveVideosConfig({ preferPreview: true });
-  activeConfig = config;
   renderPreviewBanner(hasLocalPreview);
 
   // Kekalkan kad Animasi Sinematik 4K Three.js di bahagian paling atas
@@ -122,7 +120,6 @@ function setupVideoGate() {
   const cancel = document.getElementById('videoGateCancel');
   if (!openBtn || !backdrop || !form || !input || !message || !cancel) return;
 
-  // Elak pendengar berganda sekiranya dipanggil semula
   if (form.dataset.cmsBound === '1') return;
   form.dataset.cmsBound = '1';
 
@@ -151,21 +148,47 @@ function setupVideoGate() {
     if (e.key === 'Escape' && !backdrop.hidden) closeGate();
   });
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const ok = verifyAdminPassword(input.value, activeConfig?.adminPassword || 'amir5037');
-    if (ok) {
-      message.textContent = 'Kata laluan diterima. Membuka Panel Update Video...';
-      try {
-        sessionStorage.setItem(VIDEO_ADMIN_SESSION_KEY, '1');
-      } catch {
-        // ignore
+    const entered = input.value.trim();
+    if (!entered) return;
+
+    message.textContent = 'Mengesahkan kata laluan...';
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const res = await callVideoApi({ action: 'login', password: entered });
+      if (res.ok) {
+        try {
+          sessionStorage.setItem(VIDEO_ADMIN_SESSION_KEY, '1');
+          sessionStorage.setItem(VIDEO_ADMIN_PASS_SESSION_KEY, entered);
+        } catch {
+          // ignore
+        }
+        window.location.href = './admin-video.html';
+        return;
       }
-      window.location.href = './admin-video.html';
-    } else {
-      message.textContent = 'Kata laluan tidak betul. Cuba semula.';
+      message.textContent = res.data?.error || 'Kata laluan tidak betul. Cuba semula.';
       input.value = '';
       input.focus();
+    } catch {
+      // Fallback jika sambungan internet putus sementara
+      if (verifyAdminPassword(entered, 'amir5037')) {
+        try {
+          sessionStorage.setItem(VIDEO_ADMIN_SESSION_KEY, '1');
+          sessionStorage.setItem(VIDEO_ADMIN_PASS_SESSION_KEY, entered);
+        } catch {
+          // ignore
+        }
+        window.location.href = './admin-video.html';
+      } else {
+        message.textContent = 'Kata laluan tidak betul atau sambungan internet lemah.';
+        input.value = '';
+        input.focus();
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 }
