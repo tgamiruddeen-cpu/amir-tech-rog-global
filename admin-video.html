@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#050a15" />
-  <title>Panel Update Video Kerja — AMIR TECH ROG GLOBAL</title>
+  <title>AMIR TECH Video Studio — Post Video Gaya TikTok</title>
   <link rel="icon" type="image/jpeg" href="./assets/amir-tech-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./admin-video.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin-video.css?v=3" />
 </head>
 <body>
   <!-- SKRIN KUNCI KATA LALUAN -->
   <main id="lockGate" class="lock-gate">
     <section class="lock-card" aria-labelledby="lockTitle">
       <img src="./assets/amir-tech-logo.jpg" alt="Logo AMIR TECH ROG GLOBAL" class="lock-logo" />
-      <span class="kicker">AMIR TECH ROG GLOBAL</span>
-      <h1 id="lockTitle">Panel Update Video Kerja</h1>
-      <p class="lock-desc">Masukkan kata laluan admin untuk memuat naik video baharu (sehingga 50 MB) atau tampal pautan TikTok / YouTube. Terus live serta-merta tanpa setup tambahan.</p>
+      <span class="kicker">AMIR TECH STUDIO</span>
+      <h1 id="lockTitle">Post Video Gaya TikTok</h1>
+      <p class="lock-desc">Masukkan kata laluan untuk rakam, pilih dari galeri (maks 50 MB), atau tampal pautan TikTok / YouTube — terus LIVE serta-merta.</p>
 
       <form id="lockForm" class="lock-form">
         <label for="lockPassword" class="sr-only">Kata laluan</label>
@@ -30,7 +30,7 @@
           autocomplete="current-password"
           required
         />
-        <button type="submit" id="lockSubmitBtn" class="btn btn-gold btn-block">Masuk Panel Video</button>
+        <button type="submit" id="lockSubmitBtn" class="btn btn-gold btn-block">Masuk Studio</button>
       </form>
 
       <p id="lockError" class="lock-error" role="status" aria-live="polite"></p>
@@ -38,209 +38,320 @@
     </section>
   </main>
 
-  <!-- ANTARAMUKA UTAMA PANEL ADMIN VIDEO -->
-  <div id="adminApp" class="admin-app" hidden>
+  <!-- ANTARAMUKA UTAMA CREATOR STUDIO -->
+  <div id="adminApp" class="studio-app" hidden>
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand-mini">
           <img src="./assets/amir-tech-logo.jpg" alt="AMIR TECH" class="brand-mini-logo" />
           <div>
-            <strong>Panel Video Kerja</strong>
-            <span>AMIR TECH ROG GLOBAL</span>
+            <strong>AMIR TECH Studio</strong>
+            <span class="live-dot-label"><i></i> LIVE · Sedia Post (50 MB)</span>
           </div>
         </div>
-
-        <nav class="topbar-actions" aria-label="Tindakan pantas">
-          <button type="button" id="topPreviewBtn" class="btn btn-ghost btn-sm">Pratonton</button>
-          <a href="./index.html#galeri" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Lihat Website ↗</a>
-          <button type="button" id="logoutBtn" class="btn btn-danger-soft btn-sm">Log Keluar</button>
-        </nav>
+        <div class="topbar-actions">
+          <a href="./index.html#galeri" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Website ↗</a>
+          <button type="button" id="logoutBtn" class="btn btn-danger-soft btn-sm">Keluar</button>
+        </div>
       </div>
     </header>
 
-    <main class="container main-content">
-      <!-- Status Sambungan Cloud (Sentiasa Aktif!) -->
-      <div id="cloudStatusBanner" class="status-banner is-ok" role="status">
-        <div class="status-banner-text">
-          <strong id="cloudStatusTitle">✅ Mod 1-Klik Live Aktif — Sedia Digunakan!</strong>
-          <p id="cloudStatusDesc">Muat naik video hingga 50 MB atau tampal pautan TikTok / YouTube — terus terbit serta-merta di amirtechrog.my tanpa sebarang setup.</p>
-        </div>
-      </div>
-
-      <!-- Notifikasi Kejayaan / Ralat Global -->
+    <main class="studio-main">
+      <!-- Notifikasi Global -->
       <div id="alertBox" class="alert-box" hidden role="alert"></div>
 
-      <!-- Bar Navigasi Tab -->
-      <div class="tabs" role="tablist" aria-label="Menu Panel Video">
-        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="add">
-          ➕ Tambah Video
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="manage">
-          🎬 Urus Video Sedia Ada <span id="videoCountBadge" class="tab-count">10</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">
-          ⚙️ Tetapan
-        </button>
-      </div>
-
-      <!-- TAB 1: TAMBAH VIDEO -->
-      <section id="panel-add" class="tab-panel" role="tabpanel">
-        <div class="mode-switch" role="group" aria-label="Pilih sumber video">
-          <button type="button" class="mode-btn is-active" data-mode="upload">
-            <span class="mode-icon">📤</span>
-            <strong>Muat Naik Fail Video</strong>
-            <small>.mp4 / .webm / .mov (maks 50 MB · terus live)</small>
-          </button>
-          <button type="button" class="mode-btn" data-mode="link">
-            <span class="mode-icon">🔗</span>
-            <strong>Tampal Pautan TikTok / YouTube</strong>
-            <small>TikTok, YouTube Shorts, Google Drive (tiada had saiz)</small>
-          </button>
+      <!-- PAPARAN 1: POST VIDEO 3 LANGKAH (ALA TIKTOK) -->
+      <section id="view-create" class="studio-view">
+        <!-- Penunjuk 3 Langkah -->
+        <div class="step-pills" aria-label="Langkah post video">
+          <span class="step-pill is-active" data-step-pill="pick">1. Pilih</span>
+          <span class="step-line"></span>
+          <span class="step-pill" data-step-pill="compose">2. Kapsyen</span>
+          <span class="step-line"></span>
+          <span class="step-pill" data-step-pill="done">3. LIVE</span>
         </div>
 
-        <form id="addVideoForm" class="card form-card">
-          <!-- Sub-mod Upload Fail -->
-          <div id="addUploadBox" class="source-box">
-            <label for="videoFileInput" class="dropzone" id="dropzone">
-              <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden />
-              <span class="dropzone-icon">🎥</span>
-              <strong id="dropzoneTitle">Tekan untuk pilih video dari telefon / komputer</strong>
-              <small id="dropzoneMeta">Sokong fail .mp4, .webm, .mov · Maksimum 50 MB</small>
-            </label>
-            <p id="fileWarning" class="inline-warning" hidden></p>
-            <div id="uploadPreviewWrap" class="preview-box" hidden>
-              <video id="uploadPreviewVideo" controls playsinline preload="metadata"></video>
-              <button type="button" id="clearFileBtn" class="btn btn-ghost btn-sm">Tukar Fail Lain</button>
-            </div>
+        <!-- LANGKAH 1: PILIH / RAKAM / PAUTAN -->
+        <div id="stepPick" class="step-panel">
+          <div class="step-hero">
+            <h1>Post Video Kerja Baru</h1>
+            <p>Pilih dari galeri telefon, rakam terus di bengkel, atau tampal pautan TikTok / YouTube.</p>
           </div>
 
-          <!-- Sub-mod Tampal Pautan -->
-          <div id="addLinkBox" class="source-box" hidden>
-            <div class="field">
-              <label for="videoUrlInput">Pautan Video (TikTok / YouTube / Google Drive / URL .mp4)</label>
+          <input id="pickGalleryInput" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden />
+          <input id="pickCameraInput" type="file" accept="video/*" capture="environment" hidden />
+
+          <div class="pick-grid">
+            <label for="pickGalleryInput" class="pick-card is-gallery">
+              <span class="pick-emoji">📱</span>
+              <strong>Pilih dari Galeri</strong>
+              <small>.mp4 / .mov · maks 50 MB</small>
+            </label>
+
+            <label for="pickCameraInput" class="pick-card is-camera">
+              <span class="pick-emoji">🎥</span>
+              <strong>Rakam Kamera</strong>
+              <small>Rakam terus kerja bengkel</small>
+            </label>
+          </div>
+
+          <div class="or-divider"><span>ATAU</span></div>
+
+          <div class="card link-quick-card">
+            <button type="button" id="toggleLinkBoxBtn" class="link-toggle-btn">
+              <span>🔗 Tampal Link TikTok / YouTube Shorts / Google Drive</span>
+              <small>Tiada had saiz fail</small>
+            </button>
+
+            <div id="quickLinkBody" class="quick-link-body" hidden>
               <input
-                id="videoUrlInput"
+                id="quickLinkInput"
                 type="url"
-                placeholder="Contoh: https://www.youtube.com/shorts/... atau https://www.tiktok.com/@.../video/..."
+                placeholder="https://www.tiktok.com/@.../video/... atau https://youtube.com/shorts/..."
                 autocomplete="off"
               />
-              <div id="detectedBadge" class="detected-badge" hidden></div>
-            </div>
-            <div id="linkPreviewWrap" class="preview-box" hidden></div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="newVideoTitle">Tajuk Video <span class="req">*</span></label>
-              <input id="newVideoTitle" type="text" maxlength="100" placeholder="Contoh: Tukar Compressor Myvi 1.5" required />
-            </div>
-
-            <div class="field">
-              <label for="newVideoBadge">Label Kecil</label>
-              <input id="newVideoBadge" type="text" maxlength="40" value="VIDEO KERJA" placeholder="VIDEO KERJA" />
-            </div>
-
-            <div class="field field-full">
-              <label for="newVideoDesc">Penerangan Ringkas</label>
-              <textarea id="newVideoDesc" rows="2" maxlength="260" placeholder="Contoh: Pemeriksaan kebocoran, flushing sistem & bacaan tekanan akhir."></textarea>
+              <div id="quickLinkBadge" class="detected-badge" hidden></div>
+              <button type="button" id="useQuickLinkBtn" class="btn btn-gold btn-block" disabled>
+                Seterusnya →
+              </button>
             </div>
           </div>
-
-          <div class="field checkbox-row">
-            <input type="checkbox" id="newVideoOnTop" checked />
-            <label for="newVideoOnTop">Letakkan video baharu di bahagian paling atas galeri</label>
-          </div>
-
-          <div id="uploadProgressWrap" class="progress-wrap" hidden>
-            <div class="progress-bar"><div id="uploadProgressFill" class="progress-fill"></div></div>
-            <p id="uploadProgressText" class="progress-text">Menyediakan fail...</p>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" id="publishNewBtn" class="btn btn-gold btn-lg">
-              🚀 Muat Naik &amp; Terbitkan Terus
-            </button>
-          </div>
-          <p class="form-tip">Tip: Video yang melebihi 50 MB lebih laju jika dimuat naik ke <strong>YouTube Shorts</strong> atau <strong>TikTok</strong> dahulu, kemudian tampal pautannya di tab <em>Tampal Pautan</em>.</p>
-        </form>
-      </section>
-
-      <!-- TAB 2: URUS VIDEO SEDIA ADA -->
-      <section id="panel-manage" class="tab-panel" role="tabpanel" hidden>
-        <div class="toolbar">
-          <button type="button" id="publishAllBtn" class="btn btn-gold">💾 Simpan &amp; Terbitkan Semua</button>
-          <button type="button" id="previewBtn" class="btn btn-ghost">👁️ Pratonton di Website</button>
-          <button type="button" id="downloadJsonBtn" class="btn btn-ghost">⬇️ Muat Turun videos.json</button>
         </div>
 
-        <p class="manage-hint">Susun urutan menggunakan butang <strong>Naik / Turun</strong>, edit tajuk atau penerangan terus dalam kotak, kemudian tekan <strong>Simpan &amp; Terbitkan Semua</strong>. Untuk tukar fail video slot tertentu, tekan <strong>🔄 Ganti Video</strong>.</p>
+        <!-- LANGKAH 2: PRATONTON 9:16 + TAG 1-TEKAN + POST -->
+        <form id="stepCompose" class="step-panel compose-layout" hidden>
+          <div class="preview-col">
+            <div class="phone-preview-frame">
+              <div id="phoneMediaStage" class="phone-media-stage"></div>
+              <div class="phone-scrim"></div>
+              <div class="phone-top-controls">
+                <button type="button" id="changeSourceBtn" class="phone-mini-btn">🔄 Tukar Video</button>
+                <button type="button" id="previewMuteBtn" class="phone-mini-btn">🔇</button>
+              </div>
+              <div class="phone-live-overlay">
+                <span class="tt-handle">@amirtechrog.my · <b id="ovTag">#VIDEO KERJA</b></span>
+                <h3 id="ovTitle">Tajuk video anda akan muncul di sini...</h3>
+                <p id="ovDesc"></p>
+              </div>
+            </div>
+            <p id="selectedMeta" class="selected-meta"></p>
+            <p id="fileSizeWarning" class="inline-warning" hidden></p>
+          </div>
 
-        <div id="manageList" class="manage-list"></div>
+          <div class="compose-col card">
+            <div class="field">
+              <label>Pilih Tag Pantas (1-tekan)</label>
+              <div class="tag-chips" id="createTagChips">
+                <button type="button" class="tag-chip" data-tag="Flushing AC">Flushing AC</button>
+                <button type="button" class="tag-chip" data-tag="Compressor">Compressor</button>
+                <button type="button" class="tag-chip" data-tag="Top-Up Gas">Top-Up Gas</button>
+                <button type="button" class="tag-chip" data-tag="Cooling Coil">Cooling Coil</button>
+                <button type="button" class="tag-chip" data-tag="Diagnosis">Diagnosis</button>
+                <button type="button" class="tag-chip" data-tag="Blower / Kipas">Blower / Kipas</button>
+                <button type="button" class="tag-chip" data-tag="Hybrid / EV">Hybrid / EV</button>
+                <button type="button" class="tag-chip is-active" data-tag="VIDEO KERJA">Video Kerja</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="composeTitle">Tajuk / Kapsyen Video <span class="req">*</span></label>
+              <input
+                id="composeTitle"
+                type="text"
+                maxlength="100"
+                placeholder="Contoh: Tukar Compressor Myvi 1.5 — Sejuk Beku!"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="composeDesc">Nota Ringkas (Pilihan)</label>
+              <textarea
+                id="composeDesc"
+                rows="2"
+                maxlength="260"
+                placeholder="Contoh: Pemeriksaan kebocoran, flushing sistem & bacaan tekanan akhir."
+              ></textarea>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="composeOnTop" checked />
+              <span>Letak paling atas di website (<strong>#1 Terkini</strong>)</span>
+            </label>
+
+            <div id="uploadProgressWrap" class="progress-wrap" hidden>
+              <div class="progress-bar"><div id="uploadProgressFill" class="progress-fill"></div></div>
+              <p id="uploadProgressText" class="progress-text">Menyediakan...</p>
+            </div>
+
+            <div class="compose-actions">
+              <button type="submit" id="postNowBtn" class="btn btn-gold btn-lg">
+                🚀 Post Sekarang
+              </button>
+              <button type="button" id="backToPickBtn" class="btn btn-ghost btn-block">
+                ← Kembali
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- LANGKAH 3: SIAP LIVE! -->
+        <div id="stepDone" class="step-panel done-card card" hidden>
+          <span class="done-emoji">🎉</span>
+          <h2>Video Anda Sudah LIVE!</h2>
+          <p id="doneSummary" class="muted">Pelanggan sudah boleh leret &amp; tonton terus di website AMIR TECH ROG GLOBAL.</p>
+          <div class="done-actions">
+            <a href="https://amirtechrog.my/#galeri" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-lg">
+              🎬 Tengok Gaya TikTok di Website ↗
+            </a>
+            <button type="button" id="postAnotherBtn" class="btn btn-ghost btn-block">
+              ＋ Post Video Lagi
+            </button>
+            <button type="button" id="goFeedBtn" class="btn btn-ghost btn-block">
+              Lihat Semua Video di Feed
+            </button>
+          </div>
+        </div>
       </section>
 
-      <!-- TAB 3: TETAPAN -->
-      <section id="panel-settings" class="tab-panel" role="tabpanel" hidden>
-        <div class="card settings-card">
-          <span class="kicker">STATUS PELAYAN CLOUD</span>
-          <h2>Sambungan Pelayan AMIR TECH</h2>
-          <p class="muted">Semua muat naik video dan kemas kini senarai diproses terus melalui pelayan selamat AMIR TECH (storan CDN pantas sehingga 50 MB setiap video). Tiada sebarang token atau setup tambahan diperlukan.</p>
-          <div class="toolbar">
-            <button type="button" id="testCloudBtn" class="btn btn-gold">Uji Sambungan</button>
+      <!-- PAPARAN 2: FEED PROFIL GAYA TIKTOK -->
+      <section id="view-feed" class="studio-view" hidden>
+        <div class="feed-header">
+          <div>
+            <h2>Feed Video Bengkel</h2>
+            <p id="feedStats" class="muted">Memuatkan...</p>
           </div>
+          <div class="feed-header-actions">
+            <button type="button" id="previewBtn" class="btn btn-ghost btn-sm">👁️ Pratonton</button>
+            <button type="button" id="saveFeedOrderBtn" class="btn btn-gold btn-sm" hidden>💾 Simpan Perubahan</button>
+          </div>
+        </div>
+        <p class="feed-hint">Tekan mana-mana video di bawah untuk <strong>Naik ke #1</strong>, susun urutan, edit tajuk/tag, ganti fail, atau padam.</p>
+        <div id="studioReelGrid" class="studio-reel-grid"></div>
+      </section>
+
+      <!-- PAPARAN 3: TETAPAN -->
+      <section id="view-settings" class="studio-view" hidden>
+        <div class="card settings-card">
+          <span class="kicker">STATUS CLOUD</span>
+          <h2>Sambungan Pelayan AMIR TECH</h2>
+          <p class="muted">Semua muat naik video (maks 50 MB) &amp; suntingan disimpan terus ke pelayan Cloud selamat. Tiada token atau setup diperlukan.</p>
+          <button type="button" id="testCloudBtn" class="btn btn-gold">Uji Sambungan</button>
           <p id="cloudTestResult" class="inline-status" role="status" aria-live="polite"></p>
         </div>
 
         <div class="card settings-card">
-          <span class="kicker">KESELAMATAN PANEL</span>
-          <h2>Tukar Kata Laluan Panel Video</h2>
-          <p class="muted">Kata laluan baharu disulitkan (SHA-256) dan terus disimpan dengan selamat di pelayan.</p>
-          <div class="form-grid">
-            <div class="field">
-              <label for="newPasswordInput">Kata Laluan Baharu</label>
-              <input id="newPasswordInput" type="password" minlength="4" placeholder="Sekurang-kurangnya 4 aksara" autocomplete="new-password" />
-            </div>
-            <div class="field">
-              <label for="confirmPasswordInput">Sahkan Kata Laluan Baharu</label>
-              <input id="confirmPasswordInput" type="password" minlength="4" placeholder="Taip semula kata laluan baharu" autocomplete="new-password" />
-            </div>
+          <span class="kicker">KESELAMATAN</span>
+          <h2>Tukar Kata Laluan Studio</h2>
+          <p class="muted">Kata laluan disulitkan (SHA-256) terus di pelayan.</p>
+          <div class="field">
+            <label for="newPasswordInput">Kata Laluan Baharu</label>
+            <input id="newPasswordInput" type="password" minlength="4" placeholder="Sekurang-kurangnya 4 aksara" autocomplete="new-password" />
+          </div>
+          <div class="field">
+            <label for="confirmPasswordInput">Sahkan Kata Laluan Baharu</label>
+            <input id="confirmPasswordInput" type="password" minlength="4" placeholder="Taip semula kata laluan baharu" autocomplete="new-password" />
           </div>
           <button type="button" id="savePasswordBtn" class="btn btn-gold">Simpan Kata Laluan</button>
           <p id="passwordResult" class="inline-status" role="status" aria-live="polite"></p>
         </div>
 
         <div class="card settings-card">
-          <span class="kicker">SANDARAN DATA</span>
-          <h2>Muat Turun Sandaran Senarai Video</h2>
-          <p class="muted">Simpan salinan fail <code>videos.json</code> terkini ke peranti anda bila-bila masa sebagai sandaran.</p>
+          <span class="kicker">SANDARAN</span>
+          <h2>Muat Turun Sandaran videos.json</h2>
+          <p class="muted">Simpan salinan senarai video terkini ke peranti anda bila-bila masa.</p>
           <button type="button" id="settingsDownloadBtn" class="btn btn-ghost">⬇️ Muat Turun videos.json</button>
         </div>
       </section>
     </main>
+
+    <!-- BAR NAVIGASI BAWAH GAYA TIKTOK -->
+    <nav class="studio-bottom-nav" aria-label="Navigasi utama studio">
+      <button type="button" class="bnav-btn" data-nav="feed">
+        <span class="bnav-icon">🎬</span>
+        <span>Feed</span>
+      </button>
+      <button type="button" class="bnav-btn is-create is-active" data-nav="create" aria-label="Post video baharu">
+        <span class="bnav-plus">＋</span>
+      </button>
+      <button type="button" class="bnav-btn" data-nav="settings">
+        <span class="bnav-icon">⚙️</span>
+        <span>Tetapan</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- MODAL GANTI VIDEO SLOT SEDIA ADA -->
+  <!-- BOTTOM SHEET EDIT VIDEO (KLIK DARI GRID FEED) -->
+  <div id="editSheet" class="sheet-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h3 id="sheetTitle">Edit Video</h3>
+        <button type="button" id="closeSheetBtn" class="icon-close" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="sheet-quick-row">
+        <button type="button" id="sheetPinTopBtn" class="btn btn-gold btn-sm">📌 Naik ke #1</button>
+        <button type="button" id="sheetUpBtn" class="btn btn-ghost btn-sm">⬆ Naik</button>
+        <button type="button" id="sheetDownBtn" class="btn btn-ghost btn-sm">⬇ Turun</button>
+        <button type="button" id="sheetReplaceBtn" class="btn btn-ghost btn-sm">🔄 Ganti Video</button>
+      </div>
+
+      <div class="field">
+        <label>Tag Kategori</label>
+        <div class="tag-chips compact" id="sheetTagChips">
+          <button type="button" class="tag-chip" data-stag="Flushing AC">Flushing AC</button>
+          <button type="button" class="tag-chip" data-stag="Compressor">Compressor</button>
+          <button type="button" class="tag-chip" data-stag="Top-Up Gas">Top-Up Gas</button>
+          <button type="button" class="tag-chip" data-stag="Cooling Coil">Cooling Coil</button>
+          <button type="button" class="tag-chip" data-stag="Diagnosis">Diagnosis</button>
+          <button type="button" class="tag-chip" data-stag="Blower / Kipas">Blower / Kipas</button>
+          <button type="button" class="tag-chip" data-stag="Hybrid / EV">Hybrid / EV</button>
+          <button type="button" class="tag-chip" data-stag="VIDEO KERJA">Video Kerja</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sheetTitleInput">Tajuk</label>
+        <input id="sheetTitleInput" type="text" maxlength="100" />
+      </div>
+
+      <div class="field">
+        <label for="sheetDescInput">Penerangan</label>
+        <textarea id="sheetDescInput" rows="2" maxlength="260"></textarea>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="sheetActiveInput" checked />
+        <span>Papar di website awam</span>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" id="sheetSaveBtn" class="btn btn-gold btn-block">💾 Simpan &amp; Terbitkan</button>
+        <button type="button" id="sheetDeleteBtn" class="btn btn-danger-soft btn-sm">🗑️ Padam Video Ini</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL GANTI VIDEO -->
   <div id="replaceModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="replaceModalTitle">
     <div class="modal-card">
-      <div class="modal-head">
-        <h3 id="replaceModalTitle">Ganti Video</h3>
+      <div class="sheet-head">
+        <h3 id="replaceModalTitle">Ganti Sumber Video</h3>
         <button type="button" id="closeReplaceModal" class="icon-close" aria-label="Tutup">✕</button>
       </div>
       <p id="replaceSlotInfo" class="muted"></p>
 
-      <div class="mode-switch compact">
-        <button type="button" class="mode-btn is-active" data-replace-mode="upload">📤 Muat Naik Fail</button>
-        <button type="button" class="mode-btn" data-replace-mode="link">🔗 Tampal Pautan</button>
+      <div class="replace-pick-row">
+        <label for="replaceFileInput" class="btn btn-ghost btn-sm">📱 Pilih Fail / Kamera</label>
+        <input id="replaceFileInput" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" hidden />
+        <button type="button" id="replaceLinkToggle" class="btn btn-ghost btn-sm">🔗 Tampal Pautan</button>
       </div>
-
-      <div id="replaceUploadBox" class="field">
-        <label for="replaceFileInput">Pilih Fail Video Baharu (.mp4 / .webm / .mov, maks 50 MB)</label>
-        <input type="file" id="replaceFileInput" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v" />
-        <small id="replaceFileMeta" class="muted"></small>
-      </div>
+      <small id="replaceFileMeta" class="muted"></small>
 
       <div id="replaceLinkBox" class="field" hidden>
-        <label for="replaceUrlInput">Pautan Baharu (TikTok / YouTube / Google Drive / MP4)</label>
-        <input type="url" id="replaceUrlInput" placeholder="https://..." />
+        <label for="replaceUrlInput">Pautan Baharu</label>
+        <input id="replaceUrlInput" type="url" placeholder="https://..." />
         <div id="replaceDetectedBadge" class="detected-badge" hidden></div>
       </div>
 
@@ -251,15 +362,14 @@
 
       <p id="replaceError" class="inline-warning" hidden></p>
 
-      <div class="modal-actions">
-        <button type="button" id="confirmReplaceBtn" class="btn btn-gold">Ganti &amp; Terbitkan</button>
-        <button type="button" id="cancelReplaceBtn" class="btn btn-ghost">Batal</button>
+      <div class="sheet-actions">
+        <button type="button" id="confirmReplaceBtn" class="btn btn-gold btn-block">🔄 Ganti &amp; Terbitkan</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./admin-video.js?v=2"></script>
+  <script type="module" src="./admin-video.js?v=3"></script>
 </body>
 </html>
