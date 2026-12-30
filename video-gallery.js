@@ -45,7 +45,7 @@ function buildReelCardHtml(video, indexInList) {
   if (parsed.valid && parsed.sourceType === 'mp4') {
     const srcAttr = escapeHtml(parsed.normalizedUrl);
     const mime = getVideoMimeType(parsed.normalizedUrl);
-    mediaHtml = `<video class="reel-thumb-video" preload="metadata" muted playsinline><source src="${srcAttr}#t=0.6" type="${mime}"></video>`;
+    mediaHtml = `<video class="reel-thumb-video" preload="none" muted playsinline data-lazy-src="${srcAttr}#t=0.6" data-lazy-mime="${mime}"></video>`;
   } else if (parsed.valid && parsed.sourceType === 'youtube' && parsed.videoId) {
     const thumb = escapeHtml(getYoutubeThumbUrl(parsed.videoId));
     mediaHtml = `<img class="reel-thumb-img" src="${thumb}" alt="${safeTitle}" loading="lazy" decoding="async" /><span class="reel-platform-pill">YouTube</span>`;
@@ -175,6 +175,36 @@ function renderGridCards() {
   }
 
   grid.insertAdjacentHTML('beforeend', filtered.map((v, idx) => buildReelCardHtml(v, idx)).join('\n'));
+
+  // Lazy-load metadata video hanya apabila kad masuk menghampiri skrin telefon
+  const lazyVideos = grid.querySelectorAll('video[data-lazy-src]');
+  const hydrateVideo = (vid) => {
+    const src = vid.dataset.lazySrc;
+    if (!src || vid.dataset.hydrated === '1') return;
+    vid.dataset.hydrated = '1';
+    const source = document.createElement('source');
+    source.src = src;
+    source.type = vid.dataset.lazyMime || 'video/mp4';
+    vid.appendChild(source);
+    vid.preload = 'metadata';
+    vid.load();
+  };
+  if ('IntersectionObserver' in window) {
+    const vIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            hydrateVideo(entry.target);
+            vIo.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '140px 0px' }
+    );
+    lazyVideos.forEach((v) => vIo.observe(v));
+  } else {
+    lazyVideos.forEach(hydrateVideo);
+  }
 
   grid.querySelectorAll('.reel-card').forEach((card) => {
     const open = () => {
